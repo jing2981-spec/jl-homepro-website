@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>灰板举板机模拟</title>
-<meta name="claude:search" content="3D simulation of a drywall system in a basement: a worker measures the wall, box centres and an odd gap with a tape while a phone tool lays out the sheets, he marks the new sheet from the phone drawing, cuts it with a hand router, and an electric lifter picks a 4x8 sheet with four suction cups, carries it, raises it and presses it to the ceiling or wall. Includes an exploded parts view, a parts list with search words, and tipping figures. In Chinese. Also called 上灰板机器人, 举板机, drywall lift robot.">
+<meta name="claude:search" content="3D simulation of a drywall system in a basement: a worker measures the wall, box centres and an odd gap with a tape while a phone tool lays out the sheets, a projector throws the corner points onto the new sheet, he pencils and cuts it with a hand router, and an electric lifter picks a 4x8 sheet with four suction cups, carries it, raises it and presses it to the ceiling or wall. Includes an exploded parts view, a parts list with search words, and tipping figures. Text switches between Chinese and English. Also called 上灰板机器人, 举板机, drywall lift robot.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#16181c);--ink:light-dark(#17191d,#f0eeea);--mut:light-dark(#5a5d64,#a9acb3);--pan:light-dark(#ffffff,#22252b);--line:light-dark(#d6d2ca,#3a3e46);--blue:light-dark(#1b49c9,#86a5ff);--fill:#1b49c9;--red:light-dark(#c23312,#ff8a66);--scene:light-dark(#cfd6dd,#2a2f37)}
@@ -52,7 +52,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--fill);margin:0}
 </head>
 <body>
 <header class="band" id="top"><div class="in">
-<h1>地下室灰板施工模拟</h1>
+<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><h1 id="h1">地下室灰板施工模拟</h1><button id="lang" lang="en" style="flex:none">English</button></div>
 <div class="row"><button id="mF" aria-pressed="true">全流程：量、切、上板</button><button id="mC" aria-pressed="false">上天花</button><button id="mW" aria-pressed="false">上墙</button><button id="mV" aria-pressed="false">拆三件装车</button><button id="mP" aria-pressed="false">看全部零件</button></div>
 </div></header>
 <div id="stage"><div id="cap">正在载入 3D 模型…</div><div id="zoom"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="缩小">−</button></div><div id="phn" aria-hidden="true" hidden><svg viewBox="0 0 120 216"></svg></div><div id="warn" role="status" hidden></div></div>
@@ -94,10 +94,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--fill);margin:0}
 <h2>一张板从量到装</h2>
 <div class="find">
 <div><h3>量：师傅报数，手机记</h3><p>先画轮廓，标上 A、B、C、D。手机念“A 到 B”，师傅量完报尺寸，不用停下来打字。几条边合不拢，手机会说差多少。</p></div>
-<div><h3>孔：只报中心</h3><p>开关、插座、灯、烟感、暖气口，都只量两个数：离左边、离底边到中心。下面一排的板就在地上，可以用塑料盖子沾水洗颜料，直接印在板背面。</p></div>
-<div><h3>画线：卷尺点角，直尺连线</h3><p>按“看大图”，照着每个角离左边、离底边的尺寸点出来，连线。靠墙角的边差半寸没关系，孔和龙骨上的接缝要准。</p></div>
+<div><h3>孔：只报中心</h3><p>开关、插座、灯、烟感、暖气口，都只量两个数：离左边、离底边到中心。圆弧边量宽和弧高，手机也能算。</p></div>
+<div><h3>画线：投影仪投角点</h3><p>投影四个角对准板的四个角，每个角出现一个小十字。铅笔点十字，直尺连线，比照着光描更细更直。画完用卷尺核对一个孔。</p></div>
+<div><h3>下面一排：盖子印孔</h3><p>电盒套上塑料盖子，沾一点水洗颜料，板往墙上一压，孔的位置就印在板背面，不用量。</p></div>
 <div><h3>切：先开孔，后上板</h3><p>铁盒是凸出来的，一定先开孔。手持铣刀沿线走，斜边用刀划或铣刀切。</p></div>
-<div><h3>举：举板机吸住就上墙</h3><p>墙板先打低处两颗，再打高处两颗；天花先打六颗。按住“松开”两秒，机器先降一点，确认板没下沉再退开。</p></div>
+<div><h3>举：举板机吸住就上墙</h3><p>薄托片托住下边，吸盘不让它倒，推杆把板推向木框架，贴紧才关吸力。墙板先打低处两颗，再打高处两颗；天花先打六颗。</p></div>
 <div><h3>剩下的空隙，装完再量</h3><p>前一张板装好以后，再量旁边剩下的斜边空隙，这样装歪一点点也算进去了。</p></div>
 </div></div></section>
 <section class="band"><div class="in">
@@ -131,6 +132,305 @@ input[type=range]{width:100%;height:44px;accent-color:var(--fill);margin:0}
 <script>
 {
 const $=i=>document.getElementById(i),T=THREE,PI=Math.PI;
+const EN={
+"地下室灰板施工模拟": "Basement drywall simulation",
+"全流程：量、切、上板": "Full process: measure, cut, hang",
+"上天花": "Ceiling",
+"上墙": "Wall",
+"拆三件装车": "Split in 3 and load",
+"看全部零件": "See all parts",
+"先量整面墙": "Measure the whole wall first",
+"画个轮廓，报尺寸，手机排好每张板": "Sketch the outline, call out sizes, the phone lays out every sheet",
+"异形空间测量仪": "Space measurer",
+"A 到 B": "A to B",
+"B 到 C": "B to C",
+"C 到 D": "C to D",
+"D 到 A": "D to A",
+"E 到 A": "E to A",
+"在听…": "Listening…",
+"暂停": "Pause",
+"播放": "Play",
+"1 号板：只报孔的中心": "Sheet 1: call out hole centres only",
+"投影仪把角点投到新板上": "Projector puts the corner points on the new sheet",
+"开孔": "Cut the holes",
+"举板机取板": "Lifter picks up the sheet",
+"停稳、升高": "Stop, brace, lift",
+"推向木框架，打四颗螺丝": "Push to the studs, drive 4 screws",
+"按住“松开”两秒": "Hold “Release” for 2 seconds",
+"先降一点，停一下": "Drop slightly, pause",
+"机器先走": "The machine leaves",
+"剩下一个斜边空隙": "One sloped gap is left",
+"一条一条报尺寸": "Call out each edge",
+"插座也只报中心": "Outlet: centre only",
+"投到 2 号板，切开": "Project onto sheet 2 and cut",
+"吸盘架收窄，再取板": "Narrow the cup frame, pick up again",
+"装 2 号板": "Hang sheet 2",
+"下面一排：盖上盖子": "Bottom row: put the lid on the box",
+"板往墙上一压": "Press the sheet to the wall",
+"照着印子开孔": "Cut along the print",
+"脚撬板器抬起，打螺丝": "Raise with a foot lifter, screw it on",
+"柱顶离地": "Mast top above floor",
+"往前翻的余量（低于 1 倍就翻）": "Forward tipping margin (tips below 1×)",
+"下面那根推杆受力（额定 670 磅）": "Load on lower actuator (rated 670 lb)",
+"板的一头被压多少磅会侧翻": "Push on one end that tips it sideways",
+"两个沙包": "Two sandbags",
+"摆出支腿": "Legs out",
+"试 150 磅（两倍重）": "Test 150 lb (double weight)",
+"5/8 普通防火板 75 磅": "5/8 regular fire-rated, 75 lb",
+"5/8 轻质防火板 56 磅": "5/8 light fire-rated, 56 lb",
+"1/2 普通板 57 磅": "1/2 regular, 57 lb",
+"1/2 轻质板 43 磅": "1/2 light, 43 lb",
+"左右拖动画面可以转着看。关掉沙包再播放，看看 75 磅的板一抬起来会怎样。画面按加快的速度播放，实际升到顶要多久，看推杆的速度，力气大的推杆会慢一些。": "Drag the picture to look around. Turn the sandbags off and play again to see what a 75 lb sheet does. Playback is sped up. Real lifting time depends on the actuators, and stronger ones are slower.",
+"车厢是示意，按内宽 48 寸画。买材料前先量你的车：后门开口的宽和高、收起座椅后的长度。重量是估计的。": "The van is only a sketch, drawn 48 in wide inside. Before buying material, measure your own: rear door width and height, and the length with seats folded. Weights are estimates.",
+"拖动拆开 / 合拢": "Drag to pull apart / close up",
+"点画面里的零件，或点下面清单里的一项，会互相对应。": "Tap a part in the picture or an item in the list below. Each highlights the other.",
+"受力结果：改了六处，还差一项要实测": "Load results: six changes made, one real test still needed",
+"支腿：已改": "Legs: changed",
+"原来往两边拉的支腿防不了前翻。改成往前外侧摆出后，平举天花板时急刹车不翻的速度从每秒 0.9 米提到 1.8 米，板前边能受的下压力从 70 磅提到 150 磅。": "Legs that pulled straight out sideways did not stop forward tipping. Now they swing out forward and to the side. With a ceiling sheet held flat, the speed it can brake from without tipping rose from 0.9 to 1.8 m/s, and the push the front edge can take rose from 70 to 150 lb.",
+"翻转推杆：已改": "Tilt actuator: changed",
+"原来的装法要推 4,270 牛，3,000 牛的推杆顶不动。固定点下移到柱顶下 20 寸后，最大只要约 2,030 牛（75 磅的板）。但 3,000 牛只有 1.5 倍余量，太少，所以换成 6,000 牛，有 3 倍。": "The first mounting needed 4,270 N, more than a 3,000 N actuator can push. With the mount moved to 20 in below the mast top, the peak is about 2,030 N (75 lb sheet). A 3,000 N unit leaves only 1.5×, so it is now 6,000 N, about 3×.",
+"承重：加强到 150 磅": "Capacity: raised to 150 lb",
+"4×8 灰板最重约 75 磅，机器按 150 磅来做。150 磅时，翻转推杆受 3,400 牛，升降推杆受 1,380 牛，余量约 1.8 倍和 2.2 倍。翻臂的钢管应力很低，约 17 兆帕。": "The heaviest 4×8 sheet is about 75 lb, and the machine is designed for 150 lb. At 150 lb the tilt actuator sees 3,400 N and the lift actuators 1,380 N, leaving about 1.8× and 2.2×. Stress in the arm tube is low, about 17 MPa.",
+"沙包：必须有": "Sandbags: required",
+"没有沙包，抬起 75 磅的板就翻。有沙包、不出支腿，压过 1 厘米高的电线，每秒 0.8 米也没翻。": "Without sandbags it tips as soon as a 75 lb sheet is lifted. With them, legs in, it rolled over a 1 cm cord at 0.8 m/s without tipping.",
+"贴墙：改用推杆": "Pressing to the wall: now an actuator",
+"原来靠轮子往前开，把板压到墙上。现在机器停稳，用推杆推最后 4 寸。推力要限制：在 6 尺高的地方推到约 95 磅，机器前轮就会离地，所以压到 40 磅自动停。": "It used to drive forward on its wheels to press the sheet. Now the machine stands still and an actuator pushes the last 4 in. The push must be limited: at 6 ft up, about 95 lb lifts the front wheels, so it stops by itself at 40 lb.",
+"升降推杆：加大": "Lift actuators: larger",
+"75 磅的板，受力约 200 磅。原来额定 330 磅，余量 1.7 倍；换成额定 670 磅，余量 3.4 倍。": "A 75 lb sheet puts about 200 lb on it. The first choice was rated 330 lb, a 1.7× margin. The 670 lb one gives 3.4×.",
+"立柱：钢管够强，怕松动": "Mast: strong enough, looseness is the risk",
+"应力约 16 兆帕，很低。滑块间隙 0.3 毫米时，板的远边垂下约 5 毫米；间隙 1 毫米就垂 10 毫米。顶到龙骨后会压平。": "Stress is low, about 16 MPa. With 0.3 mm of play in the slides, the far edge of the sheet sags about 5 mm. With 1 mm of play it sags 10 mm. It flattens once pressed to the joists.",
+"孔位：每边大 1/4 寸": "Holes: 1/4 in bigger on each side",
+"孔的中心用卷尺量，手机自动把孔开大，每边多 1/4 寸，好套进去。单联面板左右只能盖住约 1/8 寸，所以板要对正，缝大的地方用灰泥补。": "Tape-measure the hole centre and the phone enlarges the hole by 1/4 in per side so it slips over the box. A single-gang cover plate only hides about 1/8 in beyond that at the sides, so line the sheet up well and fill wide gaps with compound.",
+"吸盘：省力很多，还是要试": "Suction cups: far less load, still to be tested",
+"薄托片托住板的重量，吸盘只管不让板往外倒，约 23 磅就够；没有托片要约 150 磅。灰板漏多少气，还是要实测。做天花时，板是压在吸盘上面的。": "The thin ledge carries the weight, so the cups only stop the sheet falling outward: about 23 lb is enough, against about 150 lb without the ledge. How much air drywall leaks still needs a real test. For ceilings the sheet rests on top of the cups.",
+"薄托片：只伸出 3/8 寸": "Thin ledge: sticks out only 3/8 in",
+"灰板厚 1/2 寸，托片短一点，不会先顶到木框架。板推到贴紧以后，吸力可以关掉。还没碰到木框架之前不能关，板会往前倒。": "The sheet is 1/2 in thick, so a shorter ledge never hits the studs first. Once the sheet is pressed tight, suction can go off. Never before it touches the studs, or the sheet falls forward.",
+"停泵：要有备用电池": "Pump failure: backup battery needed",
+"只靠 5 升储气罐，漏气每分钟 5 升时，约 25 秒真空就降到危险线。": "With only a 5 L tank and 5 L/min of leakage, vacuum drops to the danger line in about 25 seconds.",
+"一张板从量到装": "One sheet, from measuring to hanging",
+"量：师傅报数，手机记": "Measure: he calls it out, the phone writes it down",
+"先画轮廓，标上 A、B、C、D。手机念“A 到 B”，师傅量完报尺寸，不用停下来打字。几条边合不拢，手机会说差多少。": "Sketch the outline with corners A, B, C, D. The phone says “A to B” and he calls out the length, with no typing. If the edges don't close up, the phone says by how much.",
+"孔：只报中心": "Holes: centre only",
+"开关、插座、灯、烟感、暖气口，都只量两个数：离左边、离底边到中心。圆弧边量宽和弧高，手机也能算。": "Switches, outlets, lights, smoke alarms and vents need just two numbers: from the left and from the bottom to the centre. For a curved edge, measure its width and rise and the phone works out the arc.",
+"画线：投影仪投角点": "Mark: the projector shows the corners",
+"投影四个角对准板的四个角，每个角出现一个小十字。铅笔点十字，直尺连线，比照着光描更细更直。画完用卷尺核对一个孔。": "Line up the four projected corners with the sheet. A small cross appears at every corner point. Pencil the crosses and join them with a straightedge, which is finer and straighter than tracing light. Then check one hole with a tape.",
+"下面一排：盖子印孔": "Bottom row: print the hole with a lid",
+"电盒套上塑料盖子，沾一点水洗颜料，板往墙上一压，孔的位置就印在板背面，不用量。": "Put a plastic lid on the box with a little washable paint, press the sheet to the wall, and the hole prints on the back. No measuring.",
+"切：先开孔，后上板": "Cut: holes first, then hang",
+"铁盒是凸出来的，一定先开孔。手持铣刀沿线走，斜边用刀划或铣刀切。": "Metal boxes stick out past the studs, so always cut first. Follow the line with a handheld cut-out tool. Score or rout sloped edges.",
+"举：举板机吸住就上墙": "Lift: the machine holds it to the wall",
+"薄托片托住下边，吸盘不让它倒，推杆把板推向木框架，贴紧才关吸力。墙板先打低处两颗，再打高处两颗；天花先打六颗。": "The ledge carries the bottom edge, the cups stop it falling, and an actuator pushes the sheet to the studs. Suction goes off only once it is tight. Walls: two low screws, then two high. Ceilings: six screws first.",
+"剩下的空隙，装完再量": "Measure the leftover gap last",
+"前一张板装好以后，再量旁边剩下的斜边空隙，这样装歪一点点也算进去了。": "Measure the sloped gap after the sheet beside it is up, so any small error in hanging is included.",
+"举板机拆成三件，一个人能搬": "The lifter splits into three pieces one person can carry",
+"底盘：约 50 磅": "Base: about 50 lb",
+"40×28 寸，把手折倒后约 22 寸高。带轮子，平地可以推着走。": "40×28 in, about 22 in high with the handle folded. It has wheels, so it rolls on flat floors.",
+"立柱：约 55 磅": "Mast: about 55 lb",
+"收起约 39 寸长，两根推杆和滑块都留在上面，不用重新调。": "About 39 in long when closed. Both actuators and the slides stay on it, so nothing needs readjusting.",
+"吸盘头：约 30 磅": "Suction head: about 30 lb",
+"吸盘架从 46 寸收到 28 寸，泵和储气罐连在一起。": "The cup frame closes from 46 to 28 in. The pump and tank stay attached.",
+"模拟后发现要注意的四件事": "Four things the simulation showed",
+"板过不了门": "The sheet won't fit through doors",
+"机器横着抱板，板宽 8 尺，立起来也有 4 尺，都进不了 30 寸的门。所以人工搬下楼时，要直接把板分到每个房间。机器负责房间里面的搬运。": "The machine carries the sheet sideways, 8 ft wide. Even upright it is 4 ft, too wide for a 30 in door. So when carrying sheets downstairs, drop them off in each room. The machine moves them inside the room.",
+"板要侧立着放": "Store sheets on edge",
+"板长边着地、靠墙立着，机器才能吸。平放在地上的一摞，它取不了。": "Sheets must stand on their long edge against a wall for the machine to grip them. It can't pick from a flat pile.",
+"翻平要离墙远一点": "Tilt away from the wall",
+"翻板时板边会往前扫约 43 寸，要在离墙稍远处先翻平，再开到位。": "While tilting, the edge sweeps about 43 in forward. Tilt it flat a little away from the wall, then drive into place.",
+"沙包不能省": "Never skip the sandbags",
+"没有沙包，75 磅的板一抬起来就往前翻，不用等到翻平。所以没放沙包，机器必须动不了。": "Without them, a 75 lb sheet tips the machine forward as soon as it is lifted, even before tilting. So the machine must refuse to move without sandbags.",
+"全部零件": "All parts",
+"共": "Total:",
+"项。数量和规格是初步的，泵的流量要等吸盘试验后再定，钢管壁厚要请工程师核算。": "items. Quantities and specs are preliminary. Pump flow is decided after the cup test, and an engineer should check the tube thickness.",
+"底盘": "Base",
+"底盘框": "Base frame",
+"本地焊": "Weld locally",
+"40×28 寸，50×50×2.5mm 方钢管焊接": "40×28 in, welded 50×50×2.5 mm square steel tube",
+"驱动轮": "Drive wheel",
+"淘宝": "Taobao",
+"24V 减速电机轮，6 寸硬胶胎，装后面": "24V gear-motor wheel, 6 in solid tyre, at the rear",
+"万向轮": "Swivel caster",
+"5 寸聚氨酯，带刹车，单个承重 200 磅以上": "5 in polyurethane with brake, 200 lb or more each",
+"往前外侧摆出 45°，总宽约 48 寸，伸到前轮前面 8 寸，带锁销": "Swing 45° forward and out, about 48 in total width, reaching 8 in ahead of the front wheels, with lock pins",
+"沙包框和重量开关": "Sandbag tray and weight switch",
+"重量不够，机器不能动": "The machine won't move without enough weight",
+"沙包": "Sandbag",
+"工地自备": "From site",
+"每包 66 磅（30 公斤）": "66 lb (30 kg) each",
+"快拆插销和防呆插头": "Quick-release pins and keyed plugs",
+"1 套": "1 set",
+"立柱、翻臂各一组插销，不用扳手；每件之间一个电插头": "One set of pins each for mast and arm, no wrench. One electrical plug between pieces",
+"推行把手": "Push handle",
+"可以往前折倒，折好后底盘约 22 寸高": "Folds forward, leaving the base about 22 in high",
+"立柱": "Mast",
+"外管": "Outer tube",
+"本地加工": "Local shop",
+"100×100×3mm 方管，36 寸": "100×100×3 mm square tube, 36 in",
+"中管": "Middle tube",
+"80×80×3mm 方管，36 寸": "80×80×3 mm square tube, 36 in",
+"内管": "Inner tube",
+"60×60×3mm 方管，36 寸": "60×60×3 mm square tube, 36 in",
+"可调滑块": "Adjustable slide pad",
+"超高分子或 POM 塑料，带调紧螺丝，间隙调到 0.3mm 以内": "UHMW or POM plastic with adjusting screws, play set under 0.3 mm",
+"升降推杆（下）": "Lift actuator (lower)",
+"24V，行程 600mm，3000N，自锁，收起 30 寸以内，工作率 25% 以上": "24V, 600 mm stroke, 3000N, self-locking, under 30 in closed, duty cycle 25% or more",
+"升降推杆（上）": "Lift actuator (upper)",
+"和下面那根一样，跟着中管一起升": "Same as the lower one, rises with the middle tube",
+"翻臂": "Tilt arm",
+"柱顶铰座": "Mast-top hinge",
+"20mm 销轴加铜套，带一块往下 20 寸的支板装翻转推杆": "20 mm pin with bronze bushings, plus a plate reaching 20 in down to mount the tilt actuator",
+"18 寸，60×60×4mm 方管，根部两边加三角板": "18 in, 60×60×4 mm square tube, gussets on both sides at the root",
+"翻转推杆": "Tilt actuator",
+"24V，行程 200mm，6000N，自锁，下端固定在柱顶下面 20 寸": "24V, 200 mm stroke, 6000N, self-locking, lower end fixed 20 in below the mast top",
+"翻平锁销": "Flat-position lock pin",
+"20mm 钢销，翻平以后插上，推杆坏了臂也不会掉": "20 mm steel pin, inserted once flat, so the arm can't fall if the actuator fails",
+"贴墙推杆和导向轴": "Push-to-wall actuator and guides",
+"24V，行程 100mm，500N，自锁；3 根 16mm 光轴加直线轴承；前端加弹簧和行程开关，压到约 40 磅就停": "24V, 100 mm stroke, 500N, self-locking. Three 16 mm shafts with linear bearings. Spring and limit switch at the front stop it at about 40 lb",
+"微调台": "Fine-adjust table",
+"淘宝改装": "Taobao, modified",
+"前后左右各 2 寸，小角度旋转，手动锁紧": "2 in each way, slight rotation, locks by hand",
+"吸盘头": "Suction head",
+"吸盘架中段": "Cup frame, centre",
+"28 寸宽，40×40×3mm 铝方管": "28 in wide, 40×40×3 mm aluminium square tube",
+"伸缩边架": "Telescoping side frame",
+"30×30 铝方管套在中段里，收起 28 寸，拉开 46 寸，插销锁住，带到位开关": "30×30 aluminium tube sliding in the centre piece, 28 in closed, 46 in open, pinned, with position switches",
+"海绵吸盘": "Foam suction cup",
+"直径 200mm，海绵密封边": "200 mm diameter, foam seal",
+"薄托片": "Thin ledge",
+"3mm 钢板，8 寸宽，托住板的下边；只伸出 3/8 寸，比 1/2 寸的板薄，不会顶到木框架；前边磨圆，上面贴一层薄胶皮，高低可调": "3 mm steel, 8 in wide, carries the bottom edge. Sticks out only 3/8 in, less than a 1/2 in sheet, so it never hits the studs. Rounded front, thin rubber on top, height adjustable",
+"真空泵": "Vacuum pump",
+"24V，一直抽气，流量按试验结果定": "24V, runs continuously, flow decided by testing",
+"储气罐、单向阀、真空表": "Tank, check valve, vacuum gauge",
+"两路分开，真空不够就报警": "Two separate circuits, alarm when vacuum is low",
+"电气": "Electrical",
+"主电池": "Main battery",
+"加拿大买": "Buy in Canada",
+"25.6V 20Ah 磷酸铁锂，带保护板和快插，一块用一块充，低于 20% 不许举板": "25.6V 20Ah LiFePO4 with BMS and quick connector. Use one, charge one. No lifting under 20%",
+"搜：": "Search: ",
+"控制盒、红色急停、限位": "Control box, red emergency stop, limits",
+"电机驱动、继电器、保险丝，每根推杆各有上下限位": "Motor drivers, relays, fuses, upper and lower limits on each actuator",
+"备用电池": "Backup battery",
+"24V 小电池，只管真空泵，主电池断电时自动接上": "Small 24V battery for the vacuum pump only, takes over if the main one cuts out",
+"有线手柄": "Wired pendant",
+"上、下、翻、推、收、停、松开，按住才动，备用": "Up, down, tilt, push, retract, stop, release. Moves only while held. Backup",
+"腰带无线遥控器": "Belt remote",
+"三个键：松开（按住 2 秒）、微调上、微调下，松手就停；要有加拿大 ISED（IC）认证": "Three buttons: release (hold 2 s), nudge up, nudge down. Stops when let go. Needs Canadian ISED (IC) certification",
+"充电器": "Charger",
+"加拿大认证": "Canadian certified",
+"29.2V 磷酸铁锂专用，有 cUL、cETL 或 CSA 标志，放在机器外面充": "29.2V for LiFePO4, with cUL, cETL or CSA mark, charges off the machine",
+"量和画线": "Measure and mark",
+"手机，开测量仪网页": "Phone with the measuring web page",
+"已经有": "Already have",
+"师傅自己的 iPhone，用 Safari 打开 jlhomeservice.online/measure": "The installer's own iPhone, open jlhomeservice.online/measure in Safari",
+"卷尺": "Tape measure",
+"25 尺，带 1/16 寸刻度": "25 ft, marked to 1/16 in",
+"投影仪": "Projector",
+"真实分辨率 1080P，支持 iPhone 屏幕镜像，离板 10 尺左右画面 8 尺多宽，先借来试准不准": "True 1080p, supports iPhone screen mirroring, picture just over 8 ft wide from about 10 ft. Borrow one first and check its accuracy",
+"投影三脚架和 HDMI 转接头": "Projector tripod and HDMI adapter",
+"投影时不能动；无线断了就插线": "Must not move while projecting. Plug in the cable if wireless drops",
+"塑料盖子和水洗颜料": "Plastic lids and washable paint",
+"几个": "a few",
+"自己做": "Make yourself",
+"单联、双联、圆盒各一个，盖面贴海绵，沾一点颜料，印在板的背面": "One each for single, double and round boxes. Foam on the face, a little paint, prints on the back of the sheet",
+"手持修边机": "Handheld cut-out tool",
+"有认证的，1/8 寸灰板铣刀，深度调到比板厚多一点": "Certified, 1/8 in drywall bit, depth set just past the sheet thickness",
+"开孔模板": "Hole templates",
+"可选，做得多才需要；单联、双联、圆孔各一块": "Optional, for larger volume. One each for single, double and round",
+"垫木和靠架": "Battens and leaning rack",
+"工地自做": "Make on site",
+"让板立稳、离开后面的板，铣刀才不会伤到后面": "Keeps the sheet steady and clear of the one behind, so the bit doesn't damage it",
+"吸尘器": "Dust extractor",
+"HEPA，接在修边机上": "HEPA, connected to the cut-out tool",
+"所有结果都按理想尺寸和估计重量算，不包括焊缝强度、螺栓松动和灰板纸面起皮。机器自重按 120 磅（其中吸盘头 30 磅）估算，加强以后会再重一些，做出来后要称重再算一遍。": "All results use ideal dimensions and estimated weights. They leave out weld strength, loose bolts and paper peeling off the drywall. The machine is taken as 120 lb (30 lb of it the suction head) and will be heavier after strengthening. Weigh the finished machine and recalculate.",
+"放大": "Zoom in",
+"缩小": "Zoom out",
+"进度": "Progress",
+"灰板种类": "Drywall type",
+"95 寸": "95 in",
+"20 尺": "20 ft",
+"7 尺 11 寸": "7 ft 11 in",
+"排好了": "Laid out",
+"最少 5 张": "Min. 5 sheets",
+"建议买 6 张": "Buy 6",
+"离左边多少，离底边多少": "How far from the left, how far from the bottom",
+"暖气口": "Vent",
+"离左边": "From left",
+"离底边": "From bottom",
+"壁灯": "Wall light",
+"开关": "Switch",
+"插座": "Outlet",
+"筒灯": "Pot light",
+"烟感": "Smoke",
+"斜边空隙": "Sloped gap",
+"1 号板": "Sheet 1",
+"2 号板": "Sheet 2",
+"四个角对准板角；铅笔点十字，直尺连线": "Line up four corners, pencil the crosses, join with a straightedge",
+"对准四个角": "Align corners",
+"只投角点": "Points only",
+"孔自动每边大 1/4 寸，先开孔后上板": "Holes made 1/4 in bigger per side, always cut before hanging",
+"照着切": "Cut to line",
+"薄托片托住下边，吸盘吸住不让它倒": "Thin ledge carries the edge, cups stop it falling",
+"离墙 4 寸，支腿撑好再升": "4 in from the wall, legs out before lifting",
+"贴紧以后关掉吸力，托片托着；先低后高": "Suction off once tight, the ledge carries it. Low screws first, then high",
+"遥控器夹在腰带上": "The remote clips to his belt",
+"看板有没有跟着下沉": "Check the sheet doesn't sink with it",
+"师傅接着打其余的": "He drives the remaining screws",
+"画出轮廓，标上 A、B、C、D": "Sketch the outline, corners A, B, C, D",
+"一个角点一下": "Tap corners",
+"画好了": "Outline done",
+"手机念“A 到 B”，师傅量完就报": "The phone says “A to B”, he measures and answers",
+"离左边 7 3/4，离底边 4 3/4": "7 3/4 from the left, 4 3/4 from the bottom",
+"插座孔和斜边一起投": "Outlet hole and sloped edge projected together",
+"46 寸收到 28 寸": "From 46 in to 28 in",
+"升到位，再推向木框架": "Lift to height, then push to the studs",
+"师傅接着打完": "He finishes the screws",
+"电盒套上塑料盖，沾一点水洗颜料": "Plastic lid over the box, a little washable paint",
+"孔的位置印在板背面，不用量": "The hole prints on the back, no measuring",
+"每边多切 1/4 寸": "Cut 1/4 in bigger on each side",
+"板就在地上，不用机器": "The sheet is at floor level, no machine needed",
+"人工搬板下楼": "Carry sheets downstairs by hand",
+"只有楼梯这一段靠人，两个人抬": "Only the stairs need people, two to a sheet",
+"开到板堆前": "Drive to the stack",
+"托住、吸住": "Support and grip",
+"抬起、运过去": "Lift and carry",
+"摆出支腿、升高": "Legs out, lift",
+"离墙翻平": "Tilt flat, away from the wall",
+"到位、顶紧": "Into place, press up",
+"先打六颗螺丝": "Drive 6 screws first",
+"板下面垫两条木方，托片才插得进": "Two battens under the sheets leave room for the ledge",
+"托片托重量，吸盘不让它倒": "Ledge takes the weight, cups stop it falling",
+"离地 4 寸，在房间里走": "4 in off the floor, moving inside the room",
+"两根推杆同时顶": "Both actuators push together",
+"翻转推杆把臂推平": "The tilt actuator pushes the arm flat",
+"筒灯孔对准灯的位置": "Pot light holes line up with the lights",
+"四角各一颗，中间两颗": "One at each corner, two in the middle",
+"退开后，师傅接着打其余的": "Once it is clear, he drives the rest",
+"停稳、摆出支腿、升高": "Stop, legs out, lift",
+"推杆把板推向木框架": "Actuator pushes the sheet to the studs",
+"关掉吸力，先打四颗螺丝": "Suction off, drive 4 screws",
+"离墙 4 寸，做上面一排不用翻板": "4 in from the wall, no tilting for the top row",
+"机器不动，只有板往前 4 寸，孔套上电盒": "The machine stays put, only the sheet moves 4 in, over the boxes",
+"板贴紧了才关；托片托着，先低后高": "Off only once tight. The ledge carries it, low screws then high",
+"去取下一张，师傅接着打": "It fetches the next sheet while he keeps screwing",
+"吸盘架收窄": "Narrow the cup frame",
+"拔插销，46 寸推成 28 寸": "Pull the pins, push 46 in down to 28 in",
+"拿走沙包": "Take off the sandbags",
+"取下吸盘头": "Remove the suction head",
+"取下立柱": "Remove the mast",
+"折倒把手": "Fold the handle",
+"三件装车": "Load the three pieces",
+"沙包可以留在工地，不用带": "Sandbags can stay on site",
+"约 30 磅": "About 30 lb",
+"约 55 磅，连着两根推杆": "About 55 lb, both actuators attached",
+"底盘约 50 磅，折好约 22 寸高": "Base about 50 lb, about 22 in high folded",
+"底盘先进，立柱横放，吸盘头平放": "Base first, mast across, suction head flat",
+"拆开的机器": "The machine, taken apart",
+"点一个零件看名称和规格": "Tap a part for its name and spec",
+"没有沙包，机器往前翻了。放上沙包再播放。": "No sandbags, so the machine tipped forward. Put them on and play again.",
+" 寸": " in",
+" 倍": "×",
+" 磅": " lb"
+};
+let lang='zh';try{lang=localStorage.lang||'zh'}catch{}if(/^#(en|zh)$/.test(location.hash))lang=location.hash.slice(1);const tr=s=>lang=='en'&&s in EN?EN[s]:s,SN=[];
 // id, group, name, qty, spec, source, search words
 const P=[
 ['base','底盘','底盘框','1','40×28 寸，50×50×2.5mm 方钢管焊接','本地焊','' ],
@@ -162,11 +462,13 @@ const P=[
 ['psu','电气','主电池','2','25.6V 20Ah 磷酸铁锂，带保护板和快插，一块用一块充，低于 20% 不许举板','加拿大买','25.6V 20Ah LiFePO4 battery'],
 ['ctrl','电气','控制盒、红色急停、限位','1 套','电机驱动、继电器、保险丝，每根推杆各有上下限位','淘宝','24V 电机正反转控制器 急停开关'],
 ['batt','电气','备用电池','1','24V 小电池，只管真空泵，主电池断电时自动接上','加拿大买','25.6V 6Ah LiFePO4 battery'],
-['pend','电气','有线手柄','1','上、下、翻、停、松开，按住才动，备用','淘宝','行车手柄 24V 点动'],
+['pend','电气','有线手柄','1','上、下、翻、推、收、停、松开，按住才动，备用','淘宝','行车手柄 24V 点动'],
 ['rem','电气','腰带无线遥控器','1','三个键：松开（按住 2 秒）、微调上、微调下，松手就停；要有加拿大 ISED（IC）认证','淘宝','工业无线遥控器 24V 点动 3键'],
 ['chg','电气','充电器','1','29.2V 磷酸铁锂专用，有 cUL、cETL 或 CSA 标志，放在机器外面充','加拿大认证','29.2V LiFePO4 charger cUL'],
 ['x1','量和画线','手机，开测量仪网页','1','师傅自己的 iPhone，用 Safari 打开 jlhomeservice.online/measure','已经有',''],
 ['x2','量和画线','卷尺','1','25 尺，带 1/16 寸刻度','工地自备',''],
+['x3','量和画线','投影仪','1','真实分辨率 1080P，支持 iPhone 屏幕镜像，离板 10 尺左右画面 8 尺多宽，先借来试准不准','淘宝','便携投影仪 物理分辨率 1080P AirPlay'],
+['x4','量和画线','投影三脚架和 HDMI 转接头','1 套','投影时不能动；无线断了就插线','淘宝','投影仪三脚架 Lightning 转 HDMI'],
 ['x5','量和画线','塑料盖子和水洗颜料','几个','单联、双联、圆盒各一个，盖面贴海绵，沾一点颜料，印在板的背面','自己做',''],
 ['y1','开孔','手持修边机','1','有认证的，1/8 寸灰板铣刀，深度调到比板厚多一点','加拿大买','drywall cut-out tool'],
 ['y2','开孔','开孔模板','1 套','可选，做得多才需要；单联、双联、圆孔各一块','淘宝','亚克力 开孔模板 定制'],
@@ -263,20 +565,23 @@ const e=new T.ExtrudeGeometry(s,{depth:.6,bevelEnabled:false,curveSegments:20});
 const QA=[[-47.8,-23.8],[47.8,-23.8],[47.8,23.8],[-47.8,23.8]],QB=[[-16.8,-23.8],[26.5,-23.8],[12.8,23.8],[-16.8,23.8]],QR=[[26.6,-23.8],[78.8,-23.8],[78.8,23.8],[12.9,23.8]];
 const HA=[[-34,12,10.5,6.5],[0,17,2.3],[40,-19,2.7,4.3]],HB=[[-9,-19,2.7,4.3]];
 const fA=mk(QA,HA),fB=mk(QB,HB),fR=mk(QR,[]);fx.add(fA,fB,fR);
+const fC=mk([[-47.8,-23.4],[47.8,-23.4],[47.8,23.4],[-47.8,23.4]],[[-24,-8.6,2.7,4.3]]);fC.matrixAutoUpdate=true;fx.add(fC);const pm=M(0x2f62ff),prt=new T.Group();prt.add(box(2.4,.35,.12,-24,-6.6,-.36,pm),box(2.4,.35,.12,-24,-10.6,-.36,pm),box(.35,4.2,.12,-25.05,-8.6,-.36,pm),box(.35,4.2,.12,-22.95,-8.6,-.36,pm));fC.add(prt);const sC=[];for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){const d=cyl(.55,.3,Math.max(-47,Math.min(47,i*16)),j*11.2,.42,M(0x40454d),'z');fC.add(d);sC.push(d)}
+const lid=new T.Group();lid.add(box(2.7,4.3,1,0,0,.6,M(0xf08a24)));const pnt=new T.Group();pnt.add(box(2.7,.5,.3,0,1.9,1.2,pm),box(2.7,.5,.3,0,-1.9,1.2,pm),box(.5,4.3,.3,-1.1,0,1.2,pm),box(.5,4.3,.3,1.1,0,1.2,pm));lid.add(pnt);fx.add(lid);lid.position.set(120,15,0);const lift=box(5,.5,9,144,.4,5,M(0xe2561f));fx.add(lift);
 const sA=[],sB=[];for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){const x=Math.max(-47,Math.min(47,i*16)),d=cyl(.55,.3,x,j*11.4,.42,M(0x40454d),'z');fA.add(d);sA.push(d)}
 for(const x of[-16,-1,11.5])for(let j=-2;j<=2;j++){const d=cyl(.55,.3,x,j*11.4,.42,M(0x40454d),'z');fB.add(d);sB.push(d)}
-const bx=M(0x2f6fd0);fx.add(box(95.6,47.6,.6,48,71.4,.3,dry),box(10,6,4,110,83.4,-2,gr),cyl(2,3,144,88.4,-1.5,bx,'z'),box(2.2,3.8,2.4,184,52.4,-1,bx),box(2.2,3.8,2.4,200,52.4,-1,bx),cyl(2,4,72,99,60,lampM),cyl(2,4,168,99,60,lampM),cyl(2.6,2,120,98,60,M(0xf5f5f5)));
+const bx=M(0x2f6fd0);fx.add(box(95.6,47.6,.6,48,71.4,.3,dry),box(10,6,4,110,83.4,-2,gr),cyl(2,3,144,88.4,-1.5,bx,'z'),box(2.2,3.8,2.4,184,52.4,-1,bx),box(2.2,3.8,2.4,200,52.4,-1,bx),box(2.2,3.8,2.4,120,15,-1,bx),cyl(2,4,72,99,60,lampM),cyl(2,4,168,99,60,lampM),cyl(2.6,2,120,98,60,M(0xf5f5f5)));
 {const c=box(3.5,66,5,233.9,63.5,1.2,wood);c.rotation.z=.283;fx.add(c)}
-const lab=(tx,x,y,z,sz=1)=>{const c=document.createElement('canvas');c.width=256;c.height=72;const g=c.getContext('2d');g.fillStyle='#b51f45';g.fillRect(0,0,256,72);g.fillStyle='#fff';g.font='700 46px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,128,38);const o=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));o.scale.set(21*sz,5.9*sz,1);o.position.set(x,y,z);o.renderOrder=5;fx.add(o);return o};
+const lab=(tx,x,y,z,sz=1)=>{const c=document.createElement('canvas');c.width=256;c.height=72;const g=c.getContext('2d');const x9=new T.CanvasTexture(c),pt=()=>{const w=tr(tx);let z=46;g.fillStyle='#b51f45';g.fillRect(0,0,256,72);g.fillStyle='#fff';do g.font=`700 ${z}px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif`;while(g.measureText(w).width>236&&(z-=2)>16);g.textAlign='center';g.textBaseline='middle';g.fillText(w,128,38);x9.needsUpdate=true};pt();SN.push(pt);const o=new T.Sprite(new T.SpriteMaterial({map:x9,depthTest:false}));o.scale.set(21*sz,5.9*sz,1);o.position.set(x,y,z);o.renderOrder=5;fx.add(o);return o};
 const hot=new T.MeshBasicMaterial({color:0xe0244f}),line=(pts,m)=>{const g=new T.Group();pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],a=new T.Vector3(...p),b=new T.Vector3(...q),d=b.clone().sub(a),o=new T.Mesh(new T.CylinderGeometry(.35,.35,d.length(),6),m);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(o)});fx.add(g);return g};
 const rc4=(x,y,w,h,z=1)=>[[x-w,y-h,z],[x+w,y-h,z],[x+w,y+h,z],[x-w,y+h,z]],rcC=(x,z)=>[[x-4,96,z-4],[x+4,96,z-4],[x+4,96,z+4],[x-4,96,z+4]];
 const TG=[['暖气口',110,83.4,rc4(110,83.4,6,4),-8],['壁灯',144,88.4,rc4(144,88.4,3.5,3.5),-8],['开关',184,52.4,rc4(184,52.4,2.6,3.6),-9],['插座',200,52.4,rc4(200,52.4,2.6,3.6),9],['斜边空隙',212,74,[[192.4,47.8,1],[235.4,47.8,1],[221.6,95,1],[192.4,95,1]],0],['筒灯',168,96,rcC(168,60),8,60],['烟感',120,96,rcC(120,60),8,60],['筒灯',72,96,rcC(72,60),8,60]].map(a=>({p:new T.Vector3(a[1],a[2],a[5]||1),m:line(a[3],hot),l:lab(a[0],a[1],a[2]+a[4],a[5]||3,1.25)}));
 const N1=lab('1 号板',144,71,3,1.3),N2=lab('2 号板',211,71,3,1.1),oA=line(rc4(144,71.4,47.6,23.6),hot);
 const scan=new T.Group(),head=new T.Group();fx.add(scan);scan.position.set(126,0,90);scan.add(head);head.position.y=48;for(let i=0;i<3;i++){const a=i*PI*2/3+.5,g=cyl(.8,54,Math.sin(a)*9,25,Math.cos(a)*9,dk);g.rotation.set(-Math.cos(a)*.36,0,Math.sin(a)*.36);scan.add(g)}
 head.add(box(7,5,10,0,2,0,M(0xf2f2f2)),cyl(1.7,1.2,-3.8,2,2.4,dk,'x'),box(7.2,1,10.2,0,-.8,0,dk));
-const pyr=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:.11,side:T.DoubleSide,depthWrite:false}));fx.add(pyr);
+const pyr=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false}));fx.add(pyr);
 const lit=(z0,z1)=>{const a=[122,50,(z0+z1)/2+2.4],q=[[8.7,.2,z0],[8.7,.2,z1],[8.7,47.8,z1],[8.7,47.8,z0]],v=[];q.forEach((p,i)=>v.push(...a,...p,...q[(i+1)%4]));pyr.geometry.setAttribute('position',new T.Float32BufferAttribute(v,3));pyr.geometry.computeBoundingSphere()};
 const cool=new T.MeshBasicMaterial({color:0x2f7bff}),fr4=[[fA,0],[fB,31]].map(([b,x])=>{const o=line(rc4(x,0,47.8,23.8,.6),cool);b.add(o);return o});
+const xm=new T.MeshBasicMaterial({color:0xff5a1f}),xs=[[fA,[[-34,12,5.25,3.25],[40,-19,1.35,2.15]].flatMap(([x,y,w,h])=>rc4(x,y,w,h)).concat([[0,17]])],[fB,[...rc4(-9,-19,1.35,2.15),[26.5,-23.4],[12.8,23.4]]]].map(([b,ps])=>{const g=new T.Group();ps.forEach(p=>g.add(box(4,.6,.2,p[0],p[1],.65,xm),box(.6,4,.2,p[0],p[1],.65,xm)));b.add(g);return g});
 // tape, number tag, corner letters
 const tapeM=new T.Mesh(new T.BoxGeometry(1,1.1,.25),new T.MeshBasicMaterial({color:0xffcf1f}));fx.add(tapeM);
 const spr=(w,h,sx,sy)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=new T.CanvasTexture(c),o=new T.Sprite(new T.SpriteMaterial({map:x,depthTest:false}));o.scale.set(sx,sy,1);o.renderOrder=6;fx.add(o);let was='';o.put=(t,bg,fg,rd)=>{if(was==t)return;was=t;const g=c.getContext('2d');g.clearRect(0,0,w,h);g.fillStyle=bg;g.beginPath();rd?g.arc(w/2,h/2,h/2,0,7):g.rect(0,0,w,h);g.fill();g.fillStyle=fg;g.font=`700 ${h*.62}px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h*.54);x.needsUpdate=true};return o};
@@ -284,7 +589,7 @@ const tag=spr(300,84,27,7.6),GP=[[192.4,47.8],[235.4,47.8],[221.6,95],[192.4,95]
 const chalk=box(140,.35,.2,166,47.6,.4,new T.MeshBasicMaterial({color:0x2f6bff}));chalk.castShadow=chalk.receiveShadow=false;fx.add(chalk);
 const HM=[['暖气口',110,83.4,'13 3/4','35 3/4'],['壁灯',144,88.4,'47 3/4','40 3/4'],['开关',184,52.4,'87 3/4','4 3/4'],['插座',200,52.4,'7 3/4','4 3/4']];
 // 拉卷尺：从 a 到 b，u 是拉出多少，n 是读数
-const pull=(a,b,u,n)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)*Math.max(.02,u);tapeM.visible=true;tapeM.scale.x=l;tapeM.rotation.z=Math.atan2(dy,dx);tapeM.position.set(a[0]+dx*u/2,a[1]+dy*u/2,2);tag.visible=u>.95;if(tag.visible){tag.put(n,'#ffcf1f','#17191d');tag.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+(Math.abs(dx)>Math.abs(dy)?6:0),6)}};
+const pull=(a,b,u,n)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)*Math.max(.02,u);tapeM.visible=true;tapeM.scale.x=l;tapeM.rotation.z=Math.atan2(dy,dx);tapeM.position.set(a[0]+dx*u/2,a[1]+dy*u/2,2);tag.visible=u>.95;if(tag.visible){tag.put(tr(n),'#ffcf1f','#17191d');tag.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+(Math.abs(dx)>Math.abs(dy)?6:0),6)}};
 const ph3=box(3.2,6.2,.5,0,-25,-2,M(0x111418));m3.arms[0].add(ph3);
 const rack=new T.Group(),gan=new T.Group(),rt=new T.Group();fx.add(rack);rack.visible=false;const hr=new T.Group();fx.add(hr);hr.add(cyl(2,8,7.5,0,0,org,'x'),cyl(2.4,.8,3.2,0,0,dk,'x'),cyl(.35,3.4,1.2,0,0,gr,'x'));const hl=(b,p)=>{const o=line(p.map(q=>[q[0],q[1],.6]),new T.MeshBasicMaterial({color:0x2b3f8f}));b.add(o);return o};const oh=[[fA,-34,12,5.25,3.25],[fA,0,17,2.3,2.3],[fA,40,-19,1.35,2.15]].map(([b,x,y,w,h])=>hl(b,rc4(x,y,w,h))),ohB=[hl(fB,rc4(-9,-19,1.35,2.15)),hl(fB,[[26.5,-23.8],[12.8,23.8]])];rack.add(box(2,2,152,11.5,54,78,blue),box(2,54,2,8,27,3,blue),box(2,54,2,8,27,153,blue),box(5,2,2,10,54,3,blue),box(5,2,2,10,54,153,blue),gan);gan.add(box(2,52,3,12.5,27,0,gr),rt);rt.add(box(5,7,6,14.5,0,0,org),cyl(.35,5,10.5,0,0,dk,'x'),cyl(1.4,14,15,9,0,rub));
 // timeline: t,x,z,yaw,h,tilt,vac,stab
@@ -294,9 +599,9 @@ s:[[0,'人工搬板下楼','只有楼梯这一段靠人，两个人抬'],[7,'开
 w:{k:[...pre.slice(0,-2),[22,144,30.6,0,46,0,1,0],[23,144,30.6,0,46,0,1,1],[28,144,30.6,0,89.4,0,1,1],[31,144,26.6,0,89.4,0,1,1],[31.5,144,26.6,0,89.4,0,0,1],[35.4,144,26.6,0,89.4,0,0,1],[36,144,26.6,0,89.4,0,0,1],[36.8,144,26.6,0,88.6,0,0,1],[37.6,144,26.6,0,88.6,0,0,1],[39.4,144,65,0,88.6,0,0,1],[43,144,95,0,42,0,0,0],[47,80,90,90,42,0,0,0],[49,80,90,90,42,0,0,0]],scr:[31.3,33,39.5,48.5],one:[5,25,4,34],rel:36,
 s:[[0,'人工搬板下楼','只有楼梯这一段靠人，两个人抬'],[7,'开到板堆前','板下面垫两条木方，托片才插得进'],[10,'托住、吸住','托片托重量，吸盘不让它倒'],[12,'抬起、运过去','离地 4 寸，在房间里走'],[22,'停稳、摆出支腿、升高','离墙 4 寸，做上面一排不用翻板'],[28,'推杆把板推向木框架','机器不动，只有板往前 4 寸，孔套上电盒'],[31,'关掉吸力，先打四颗螺丝','板贴紧了才关；托片托着，先低后高'],[33.2,'按住“松开”两秒','遥控器夹在腰带上'],[36,'先降一点，停一下','看板有没有跟着下沉'],[37.6,'机器先走','去取下一张，师傅接着打']]}};
 TL.v={k:[[0,0,0,0,42,0,0,0],[21,0,0,0,42,0,0,0]],rel:0,s:[[0,'吸盘架收窄','拔插销，46 寸推成 28 寸'],[3,'拿走沙包','沙包可以留在工地，不用带'],[5.5,'取下吸盘头','约 30 磅'],[9,'取下立柱','约 55 磅，连着两根推杆'],[12.5,'折倒把手','底盘约 50 磅，折好约 22 寸高'],[14.5,'三件装车','底盘先进，立柱横放，吸盘头平放']]};
-TL.f={k:[[0,100,168,90,42,0,0,0],[19.8,100,168,90,42,0,0,0],[21.2,85,90,90,42,0,0,0],[22.5,34.3,90,90,42,0,0,0],[24,34.3,90,90,42,0,1,0],[25,34.3,90,90,46,0,1,0],[27.5,90,92,90,46,0,1,0],[30.5,144,92,0,46,0,1,0],[32,144,30.6,0,46,0,1,0],[32.8,144,30.6,0,46,0,1,1],[37,144,30.6,0,89.4,0,1,1],[39.5,144,26.6,0,89.4,0,1,1],[44.2,144,26.6,0,89.4,0,1,1],[44.8,144,26.6,0,89.4,0,0,1],[45.6,144,26.6,0,88.6,0,0,1],[46.2,144,26.6,0,88.6,0,0,1],[47.8,144,65,0,88.6,0,0,1],[51,144,95,0,42,0,0,0],[54.5,100,168,90,42,0,0,0],[64.6,100,168,90,42,0,0,0],[66.2,85,90,90,42,0,0,0],[68,34.3,90,90,42,0,0,0],[69.2,34.3,90,90,42,0,1,0],[70,34.3,90,90,46,0,1,0],[72.5,95,95,90,46,0,1,0],[76,209,100,0,46,0,1,0],[77.2,209,30.6,0,46,0,1,0],[77.8,209,30.6,0,46,0,1,1],[81.5,209,30.6,0,89.4,0,1,1],[83.5,209,26.6,0,89.4,0,1,1],[87.6,209,26.6,0,89.4,0,1,1],[88.2,209,26.6,0,89.4,0,0,1],[89,209,26.6,0,88.6,0,0,1],[90.6,209,65,0,88.6,0,0,1],[94,209,95,0,42,0,0,0],[98.5,209,95,0,42,0,0,0]],scr:[40,46],rel:47,
-end:114,s:[[0,'先量整面墙','画个轮廓，报尺寸，手机排好每张板'],[5,'1 号板：只报孔的中心','离左边多少，离底边多少'],[13,'看大图，在新板上点线','卷尺点出位置，直尺连线'],[16.5,'开孔','孔自动每边大 1/4 寸，先开孔后上板'],[24.5,'举板机取板','薄托片托住下边，吸盘吸住不让它倒'],[29,'停稳、升高','离墙 4 寸，支腿撑好再升'],[40.8,'推向木框架，打四颗螺丝','贴紧以后关掉吸力，托片托着；先低后高'],[45.9,'按住“松开”两秒','遥控器夹在腰带上'],[48.8,'先降一点，停一下','看板有没有跟着下沉'],[50.2,'机器先走','师傅接着打其余的'],[58.6,'剩下一个斜边空隙','画出轮廓，标上 A、B、C、D'],[60.4,'一条一条报尺寸','手机念“A 到 B”，师傅量完就报'],[67,'插座也只报中心','离左边 7 3/4，离底边 4 3/4'],[69.4,'2 号板点线，切开','插座孔和斜边一起画好'],[79.6,'吸盘架收窄，再取板','46 寸收到 28 寸'],[85.6,'装 2 号板','升到位，再推向木框架'],[100.9,'按住“松开”两秒',''],[103.8,'机器先走','师傅接着打完']]};
-const FC=[[.12,.08,365,[108,42,20]],[.12,.06,245,[122,58,10]],[1.12,.24,250,[52,30,98]],[1.42,.2,190,[12,30,90]],[.8,.22,220,[40,38,85]],[.35,.18,300,[115,45,70]],[-.45,.08,215,[150,62,12]],[.3,.1,125,[176,52,18]],[-.5,.1,200,[145,60,15]],[.35,.15,270,[140,52,40]],[.1,.04,180,[194,62,8]],[.1,.04,180,[194,62,8]],[.1,.04,160,[194,58,8]],[1.3,.22,215,[14,28,74]],[.8,.22,220,[40,38,85]],[-.4,.12,280,[185,55,35]],[.3,.1,125,[176,52,18]],[.05,.08,270,[150,62,10]]];
+TL.f={k:[[0,100,168,90,42,0,0,0],[19.8,100,168,90,42,0,0,0],[21.2,85,90,90,42,0,0,0],[22.5,34.3,90,90,42,0,0,0],[24,34.3,90,90,42,0,1,0],[25,34.3,90,90,46,0,1,0],[27.5,90,92,90,46,0,1,0],[30.5,144,92,0,46,0,1,0],[32,144,30.6,0,46,0,1,0],[32.8,144,30.6,0,46,0,1,1],[37,144,30.6,0,89.4,0,1,1],[39.5,144,26.6,0,89.4,0,1,1],[40,144,26.6,0,89.4,0,0,1],[44.2,144,26.6,0,89.4,0,0,1],[44.8,144,26.6,0,89.4,0,0,1],[45.6,144,26.6,0,88.6,0,0,1],[46.2,144,26.6,0,88.6,0,0,1],[47.8,144,65,0,88.6,0,0,1],[51,144,95,0,42,0,0,0],[54.5,100,168,90,42,0,0,0],[64.6,100,168,90,42,0,0,0],[66.2,85,90,90,42,0,0,0],[68,34.3,90,90,42,0,0,0],[69.2,34.3,90,90,42,0,1,0],[70,34.3,90,90,46,0,1,0],[72.5,95,95,90,46,0,1,0],[76,209,100,0,46,0,1,0],[77.2,209,30.6,0,46,0,1,0],[77.8,209,30.6,0,46,0,1,1],[81.5,209,30.6,0,89.4,0,1,1],[83.5,209,26.6,0,89.4,0,1,1],[84,209,26.6,0,89.4,0,0,1],[87.6,209,26.6,0,89.4,0,0,1],[88.2,209,26.6,0,89.4,0,0,1],[89,209,26.6,0,88.6,0,0,1],[90.6,209,65,0,88.6,0,0,1],[94,209,95,0,42,0,0,0],[98.5,209,95,0,42,0,0,0]],scr:[40,46],rel:47,
+end:131.5,s:[[0,'先量整面墙','画个轮廓，报尺寸，手机排好每张板'],[5,'1 号板：只报孔的中心','离左边多少，离底边多少'],[13,'投影仪把角点投到新板上','四个角对准板角；铅笔点十字，直尺连线'],[16.5,'开孔','孔自动每边大 1/4 寸，先开孔后上板'],[24.5,'举板机取板','薄托片托住下边，吸盘吸住不让它倒'],[29,'停稳、升高','离墙 4 寸，支腿撑好再升'],[40.8,'推向木框架，打四颗螺丝','贴紧以后关掉吸力，托片托着；先低后高'],[45.9,'按住“松开”两秒','遥控器夹在腰带上'],[48.8,'先降一点，停一下','看板有没有跟着下沉'],[50.2,'机器先走','师傅接着打其余的'],[58.6,'剩下一个斜边空隙','画出轮廓，标上 A、B、C、D'],[60.4,'一条一条报尺寸','手机念“A 到 B”，师傅量完就报'],[67,'插座也只报中心','离左边 7 3/4，离底边 4 3/4'],[69.4,'投到 2 号板，切开','插座孔和斜边一起投'],[79.6,'吸盘架收窄，再取板','46 寸收到 28 寸'],[85.6,'装 2 号板','升到位，再推向木框架'],[100.9,'按住“松开”两秒',''],[103.8,'机器先走','师傅接着打完'],[114,'下面一排：盖上盖子','电盒套上塑料盖，沾一点水洗颜料'],[117.5,'板往墙上一压','孔的位置印在板背面，不用量'],[122,'照着印子开孔','每边多切 1/4 寸'],[126,'脚撬板器抬起，打螺丝','板就在地上，不用机器']]};
+const FC=[[.12,.08,365,[108,42,20]],[.12,.06,245,[122,58,10]],[1.12,.24,250,[52,30,98]],[1.42,.2,190,[12,30,90]],[.8,.22,220,[40,38,85]],[.35,.18,300,[115,45,70]],[-.45,.08,215,[150,62,12]],[.3,.1,125,[176,52,18]],[-.5,.1,200,[145,60,15]],[.35,.15,270,[140,52,40]],[.1,.04,180,[194,62,8]],[.1,.04,180,[194,62,8]],[.1,.04,160,[194,58,8]],[1.3,.22,215,[14,28,74]],[.8,.22,220,[40,38,85]],[-.4,.12,280,[185,55,35]],[.3,.1,125,[176,52,18]],[.05,.08,270,[150,62,10]],[-.45,.16,165,[126,28,4]],[.42,.16,215,[140,30,20]],[.12,.1,190,[146,28,40]],[.12,.1,260,[140,38,10]]];
 const VC=[[2.5,.2,165,[0,28,-5]],[.6,.25,210,[5,24,10]],[.5,.3,230,[15,24,5]],[.45,.3,250,[25,24,0]],[.5,.3,230,[15,20,5]],[.35,.42,215,[-80,34,4]]];
 const CAM=[[-.55,.2,330,[285,55,140]],[.62,.3,270,[70,45,90]],[.75,.22,220,[50,40,90]],[.35,.28,330,[105,40,90]],[.55,.14,290,[140,50,70]],[.75,.1,280,[140,55,60]],[.65,.05,260,[142,60,45]],[.5,.05,260,[142,58,40]],[.3,.1,125,[176,52,18]],[.7,.04,210,[140,66,40]],[.45,.22,330,[115,45,80]]];
 const CW=[0,1,2,3,4,7,7,8,9,10];
@@ -328,9 +633,9 @@ m1.visible=m2.visible=sb.visible=t<7;m3.visible=t>tl.scr[0]-.4&&!fallen;ph3.visi
 if(t<7){const x=310-t*30;let a=20,c=96;for(let i=0;i<20;i++){const m=(a+c)/2;Math.hypot(m,foot(x+m)-foot(x))<86?a=m:c=m}const y0=foot(x),y1=foot(x+a);m1.position.set(x,y0,136);m2.position.set(x+a,y1,136);for(const m of[m1,m2]){m.rotation.y=-PI/2;m.arms.forEach(r=>r.rotation.x=0)}sb.position.set(x+a/2,(y0+y1)/2+48,147.5);sb.rotation.z=Math.atan2(y1-y0,a)}
 if(m3.visible){wk(tl.scr,mode=='c'?30:20);m3.rotation.y=0;m3.arms[1].rotation.x=mode=='c'?PI:m3.position.y?PI*.62:PI*.47;press(tl.scr)}
 const c=calc(s,on);if(!fallen&&on&&c.mar<1){fallen=true;setPlay(false)}
-$('n1').textContent=s[4].toFixed(0)+' 寸';$('n2').textContent=c.mar.toFixed(1)+' 倍';$('n2').className=c.mar<1.5?'bad':'';$('n3').textContent=Math.round(c.act)+' 磅';$('n4').textContent=Math.round(c.side)+' 磅';$('n4').className=c.side<150?'bad':'';
-const i=idx();$('cap').innerHTML=tl.s[i][1]+(tl.s[i][2]?'<small>'+tl.s[i][2]+'</small>':'');[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
-$('time').value=1000*t/end();$('warn').hidden=!fallen;if(fallen)$('warn').textContent='没有沙包，机器往前翻了。放上沙包再播放。';
+$('n1').textContent=s[4].toFixed(0)+tr(' 寸');$('n2').textContent=c.mar.toFixed(1)+tr(' 倍');$('n2').className=c.mar<1.5?'bad':'';$('n3').textContent=Math.round(c.act)+tr(' 磅');$('n4').textContent=Math.round(c.side)+tr(' 磅');$('n4').className=c.side<150?'bad':'';
+const i=idx();$('cap').innerHTML=tr(tl.s[i][1])+(tl.s[i][2]?'<small>'+tr(tl.s[i][2])+'</small>':'');[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+$('time').value=1000*t/end();$('warn').hidden=!fallen;if(fallen)$('warn').textContent=tr('没有沙包，机器往前翻了。放上沙包再播放。');
 if(!free){const m=CAM[mode=='w'?CW[i]:i];aim(m)}};
 const sv=(ar,one,q)=>{let k=0;ar.forEach((d,i)=>{const o=one.indexOf(i),n=ar.length-one.length;d.visible=o>=0?(t-q[0])/(q[1]-q[0])*one.length>o:(t-q[2])/(q[3]-q[2])*n>k++})};
 const press=q=>{const p=t>q[1]+.3&&t<q[1]+3;if(p)m3.arms[1].rotation.x=-.42;else if(t>q[1]&&t<q[2]-.1)m3.arms[1].rotation.x=.08;rb.material.color.setHex(p?0xff2a2a:0x8c1717);rb.material.emissive.setHex(p?0xcc1010:0)};
@@ -339,9 +644,16 @@ const sg=(a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
 const mv3=(g,ks)=>{let p=ks[0][1];for(let i=1;i<ks.length;i++){const u=sg(ks[i][0],ks[i][0]+ks[i][2]),q=ks[i][1],l=Math.sin(u*PI)*(ks[i][3]||0);p=p.map((v,j)=>v+(q[j]-v)*u);p[1]+=l}g.position.set(p[0],p[1],p[2]);return p};
 const cutA=[[12.8,-34,12,5,3],[15.2,0,17,2.2,2.2],[17.4,40,-19,1.1,1.9]],cutB=[[55.8,-9,-19,1.1,1.9]];
 const clk=q=>q<16.2?12.2:q<58.55?q-4:q<69.4?54.55:q<70.8?55.2:q-15.6;
-const updF=()=>{const N=t;t=clk(N);try{bodyF(N)}finally{t=N}
-const s=TL.f.s,i=idx();$('cap').innerHTML=s[i][1]+(s[i][2]?'<small>'+s[i][2]+'</small>':'');[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();phone(N);if(!free)aim(FC[i])};
-const bodyF=N=>{bC.visible=bW.visible=m1.visible=m2.visible=sb.visible=cei.visible=wal.visible=false;bagP.visible=true;$('warn').hidden=true;
+const updF=()=>{const N=t;t=clk(N);try{bodyF(N)}finally{t=N}plat.visible=m3.position.y>1;
+const s=TL.f.s,i=idx();$('cap').innerHTML=tr(s[i][1])+(s[i][2]?'<small>'+tr(s[i][2])+'</small>':'');[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();phone(N);if(!free)aim(FC[i])};
+const low=N=>{const g=(a,b)=>ease(Math.max(0,Math.min(1,(N-a)/(b-a))));m3.visible=true;m3.arms[1].children[1].visible=false;m3.arms.forEach(a=>a.rotation.x=.1);rb.material.emissive.setHex(0);
+if(N<117.5){m3.position.set(141,0,17);m3.rotation.y=.6;m3.arms[0].rotation.x=N>114.5&&N<116.8?PI*.33:.1;return}
+const go=g(118,119.3),bk=g(120.2,121.3),tn=g(121.2,122),un=g(126,126.9),up=g(126.9,128);fC.position.set(144,23.6+.3*g(128.2,128.7),34-32.4*go+43*bk-44.3*up);fC.rotation.y=PI*tn+PI*un;
+if(N<122){m3.position.set(144,0,fC.position.z+13);m3.rotation.y=0;m3.arms.forEach(a=>a.rotation.x=PI*.42)}
+else if(N<126){const u=Math.max(0,Math.min(1,(N-122.8)/1.7)),v=u*PI*2;hr.visible=N>122.5&&N<125;hr.rotation.y=-PI/2;hr.position.set(168+1.35*Math.cos(v),15+2.15*Math.sin(v),45.2);m3.position.set(182,0,66);m3.rotation.y=.5;m3.arms.forEach(a=>a.rotation.x=PI*.36)}
+else if(N<128.2){m3.position.set(144,0,fC.position.z+13);m3.rotation.y=0;m3.arms.forEach(a=>a.rotation.x=PI*.42)}
+else{const k=Math.min(3,Math.floor((N-128.7)/.75));m3.position.set([112,144,176,112][Math.max(0,k)],0,20);m3.rotation.y=0;m3.arms[1].rotation.x=PI*.42;m3.arms[1].children[1].visible=true}};
+const bodyF=N=>{hr.rotation.y=0;fC.visible=N>117.5;fC.plugs[0].visible=N<124.6;prt.visible=N>119.3&&N<124.8;lid.visible=N>115&&N<126.3;pnt.visible=N>116;lift.visible=N>127.8;sC.forEach((d,i)=>d.visible=N>128.8+i*.075);bC.visible=bW.visible=m1.visible=m2.visible=sb.visible=cei.visible=wal.visible=false;bagP.visible=true;$('warn').hidden=true;
 extw=1-sg(64,65.8);tip.rotation.x=0;
 const held=(b,a,z)=>{pose(st(Math.max(a,Math.min(z,t))));mach.updateMatrixWorld(true);b.matrix.multiplyMatrices(F.q.matrixWorld,off);b.matrixWorldNeedsUpdate=true};
 held(fA,24,44.8);held(fB,69.2,88.2);fA.visible=t>9.3;fB.visible=t>54.9;fR.visible=t>54.9&&t<64.5;fR.matrix.copy(fB.matrix);
@@ -351,32 +663,32 @@ const u1=(a,d)=>Math.max(0,Math.min(1,(N-a)/d));tapeM.visible=tag.visible=false;
 TG.forEach((g,i)=>{g.l.visible=false;g.m.visible=i<3?N>5&&N<13&&(N-5)/2.6>i:i==3?N>67&&N<69.4:i==4?N>58.6&&N<98.6:false});
 oA.visible=N>3&&N<43;N1.visible=N>3&&N<5;N2.visible=N>3&&N<5;chalk.visible=N<98.6;
 ltr.forEach((o,i)=>o.visible=N>58.7+i*.4&&N<69.4);
-const pj=false,mk=N>=13&&N<16.2||N>=69.4&&N<=71.2,B2=N>50;scan.visible=pj;scan.position.z=B2?59:90;const lt=false;pyr.visible=lt;if(lt)lit(B2?11.2:42.2,B2?106.8:137.8);
+const pj=N>12.6&&N<24.4||N>69&&N<79.4,mk=N>=13&&N<16.2||N>=69.4&&N<=71.2,B2=N>50;scan.visible=pj;scan.position.z=B2?59:90;const lt=N>13.8&&N<16.4||N>69.9&&N<71.2;pyr.visible=lt;if(lt)lit(B2?11.2:42.2,B2?106.8:137.8);
 // cut
 let gx=-60,gy=20;const run=(cs,pl)=>cs.forEach(([a,x,y,w,h],i)=>{pl[i].visible=t<a+2;if(t>=a&&t<a+2.2){const u=(t-a-.6)/1.4,v=Math.max(0,Math.min(1,u))*PI*2,k=sg(a,a+.6),p=i?cs[i-1]:[0,-60,20,0,0];gx=p[1]+p[3]*(i?1:0)+(x+w*Math.cos(v)-p[1]-p[3]*(i?1:0))*k;gy=p[2]+(y+h*Math.sin(v)-p[2])*k}});
 run(cutA,fA.plugs);run(cutB,fB.plugs);
 if(t>=19.6&&t<20.6){const k=sg(19.6,20.6);gx=41.1-101.1*k;gy=-19+39*k}
 if(t>=58&&t<60){const k=sg(58,60);gx=-7.9+34.4*k;gy=-19-4.8*k}else if(t>=60&&t<62.5){const k=sg(60,62.5);gx=26.5-13.7*k;gy=-23.8+47.6*k}else if(t>=62.5&&t<64){const k=sg(62.5,64);gx=12.8-72.8*k;gy=23.8-3.8*k}
 gan.position.z=90-gx;rt.position.y=24+gy;rack.visible=false;const cA=t>12.4&&t<19.7,cB=N>71.2&&t<62.6;hr.visible=cA||cB;hr.position.set(8.4,24+gy,90-gx);
-oh.forEach((o,i)=>o.visible=N>13.8+i*.8&&N<24.4);ohB.forEach((o,i)=>o.visible=N>70+i*.6&&N<79.6);fr4.forEach(o=>o.visible=false);
+oh.forEach((o,i)=>o.visible=N>15.2+i*.4&&N<24.4);ohB.forEach((o,i)=>o.visible=N>70.6+i*.3&&N<79.6);fr4[0].visible=lt&&!B2;fr4[1].visible=lt&&B2;xs[0].visible=lt&&!B2;xs[1].visible=lt&&B2;
 const qA=[39.8,41.8,47.9,54.4],qB=[83.7,85.2,90.7,98];sv(sA,[5,25,4,34],qA);sv(sB,[0,10,4,14],qB);
 const wa=t>39.4&&t<55,wb=t>83.5;m3.visible=wa||wb;if(wa)wk(qA,20,0);else {const h=t<88.2||t>90.6;m3.position.set(h?182:165,h&&t>84.45?16:0,h?20:60);}m3.rotation.y=0;m3.arms[1].rotation.x=m3.position.y?PI*.62:PI*.47;m3.arms[0].rotation.x=0;m3.arms[1].children[1].visible=true;press(wa?qA:qB);if(hr.visible){m3.visible=true;m3.position.set(34,0,90-gx-15);m3.rotation.y=PI/2;m3.arms.forEach(a=>a.rotation.x=PI*.44)}
-const ms=N<13||N>=58.55&&N<69.4;m3.arms[1].children[1].visible=!ms;ph3.visible=ms||pj;if(ms){m3.rotation.y=0;m3.arms[0].rotation.x=PI*.36;let hi=.47;
+const ms=N<13||N>=58.55&&N<69.4;m3.arms[1].children[1].visible=!ms;ph3.visible=ms;if(ms){m3.rotation.y=0;m3.arms[0].rotation.x=PI*.36;let hi=.47;
 if(N<1.7){const u=ease(u1(.1,1.4));pull([0,30],[240,30],u,'20 尺');who(6+226*u,0,24);hi=.42}else if(N<3.2){pull([88,.5],[88,95],ease(u1(1.8,1)),'7 尺 11 寸');who(74,0,22);hi=.8}else if(N<5){who(60,0,40)}
 else if(N<13){const i=Math.min(2,Math.floor((N-5)/2.6)),q=N-5-i*2.6,h=HM[i],up=h[2]>70;if(q<1.35)pull([96.2,h[2]],[h[1],h[2]],ease(Math.min(1,q/.7)),h[3]);else pull([h[1],47.6],[h[1],h[2]],ease(Math.min(1,(q-1.35)/.6)),h[4]);who(h[1]+(i==2?-16:17),up?16:0,20);hi=up?.62:.42}
 else if(N<60.4)who(172,0,34);else if(N<67){const i=Math.min(3,Math.floor((N-60.4)/1.65)),q=N-60.4-i*1.65,a=GP[i],b=GP[(i+1)%4];pull(a,b,ease(Math.min(1,q/.8)),GN[i]);who([246,246,246,214][i],i==2?16:0,20);hi=[.42,.5,.7,.5][i]}
 else{const h=HM[3];N<68.2?pull([192.4,h[2]],[h[1],h[2]],ease(u1(67.1,.6)),h[3]):pull([h[1],47.6],[h[1],h[2]],ease(u1(68.3,.5)),h[4]);who(219,0,20);hi=.42}
-m3.arms[1].rotation.x=PI*hi;rb.material.emissive.setHex(0)}else if(N<16.2||N>=69.4&&N<=71.2){m3.visible=true;m3.position.set(33,0,B2?100:N<14.6?124:N<15.4?90:50);m3.rotation.y=PI/2;m3.arms[1].rotation.x=PI*.4;m3.arms[1].children[1].visible=false;m3.arms[0].rotation.x=PI*.3;ph3.visible=true}
+m3.arms[1].rotation.x=PI*hi;rb.material.emissive.setHex(0)}else if(N>=114)low(N);else if(N<16.2||N>=69.4&&N<=71.2){m3.visible=true;m3.position.set(33,0,B2?100:N<14.6?124:N<15.4?90:50);m3.rotation.y=PI/2;m3.arms[1].rotation.x=PI*.4;m3.arms[1].children[1].visible=false;m3.arms[0].rotation.x=PI*.3;ph3.visible=true}
 };
 // 手机画面：跟测量仪同一个流程
-const phone=N=>{const on=N<24.4||N>=58.6&&N<79.4;$('phn').hidden=!on;if(!on)return;const B='#1b49c9',R='#c0263f',tx=(t,x,y,z,c,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${a}" fill="${c}">${t}</text>`,pg=(p,f,c,w=1.4)=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`,ln=(a,b,c,w=3)=>`<path d="M${a.join(' ')}L${b.join(' ')}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;let o='',dark=false;
+const phone=N=>{const on=N<24.4||N>=58.6&&N<79.4;$('phn').hidden=!on;if(!on)return;const B='#1b49c9',R='#c0263f',tx=(t,x,y,z,c,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${a}" fill="${c}">${tr(t)}</text>`,pg=(p,f,c,w=1.4)=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`,ln=(a,b,c,w=3)=>`<path d="M${a.join(' ')}L${b.join(' ')}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;let o='',dark=false;const cx=c=>`<path d="M${c[0]-2} ${c[1]}h4M${c[0]} ${c[1]-2}v4" stroke="#fff"/>`,lt2=N<16.5||N>69&&N<71.2;
 const dot=(q,t,c=B)=>`<circle cx="${q[0]}" cy="${q[1]}" r="6.5" fill="${c}"/>`+tx(t,q[0],q[1]+3,8.5,'#fff');
 const ask=(q,n,say)=>tx(q,60,132,17,'#17191d')+(say?tx(n,60,160,22,B):tx('在听…',60,158,12,'#5a5d64'));
 if(N<5){const k=.41,X=x=>11+x*k,Y=y=>92-y*k,W=[[0,0],[240,0],[240,32],[221.6,95],[0,95]].map(p=>[X(p[0]),Y(p[1])]);if(N<3){o=pg(W,'#dfe4f5',B,2)+(N<1.7?ln(W[0],W[1],R,4):ln(W[4],W[0],R,4))+W.map((p,i)=>dot(p,'ABCDE'[i])).join('')+(N<1.7?ask('A 到 B','20 尺',N>1.4):ask('E 到 A','95 寸',N>2.7))}else{const q=(x0,y0,x1,y1,c)=>pg([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(p=>[X(p[0]),Y(p[1])]),c,'#fff',1);o=q(0,47.5,96,95,B)+q(96,47.5,192,95,B)+pg([[192,47.5],[235.5,47.5],[221.6,95],[192,95]].map(p=>[X(p[0]),Y(p[1])]),'#5d7fe0','#fff',1)+q(0,0,48,47.5,'#5d7fe0')+q(48,0,144,47.5,B)+pg([[144,0],[240,0],[240,32],[235.5,47.5],[144,47.5]].map(p=>[X(p[0]),Y(p[1])]),'#5d7fe0','#fff',1)+tx('1',X(144),Y(67),13,'#fff')+tx('2',X(210),Y(67),13,'#fff')+tx('排好了',60,130,17,'#17191d')+tx('最少 5 张',60,152,13,B)+tx('建议买 6 张',60,169,13,B)}}
 else{const b2=N>50,k=b2?1.36:.98,X=x=>b2?30+x*k:13+x*k,Y=y=>b2?112-y*k:92-y*k,sh=b2?[[0,0],[43.3,0],[29.6,47.6],[0,47.6]]:[[0,0],[95.6,0],[95.6,47.6],[0,47.6]],hs=b2?[[7.8,4.8,2.7,4.3]]:[[13.8,35.8,10.5,6.5],[47.8,40.8,4.6,0],[87.8,4.8,2.7,4.3]],P=sh.map(p=>[X(p[0]),Y(p[1])]),hole=(h,f,c)=>h[3]?pg([[-1,-1],[1,-1],[1,1],[-1,1]].map(d=>[X(h[0]+d[0]*h[2]/2),Y(h[1]+d[1]*h[3]/2)]),f,c,1.2):`<circle cx="${X(h[0])}" cy="${Y(h[1])}" r="${h[2]/2*k}" fill="${f}" stroke="${c}" stroke-width="1.2"/>`;
 if(N<13){const i=Math.min(2,Math.floor((N-5)/2.6)),q=N-5-i*2.6,h=hs[i],v=q>=1.35;o=pg(P,B,'#17191d')+hs.slice(0,i+(q>2.1?1:0)).map(h=>hole(h,'#fff','#17191d')).join('')+(v?ln([X(h[0]),Y(0)],[X(h[0]),Y(h[1])],'#ffcf1f'):ln([X(0),Y(h[1])],[X(h[0]),Y(h[1])],'#ffcf1f'))+tx(HM[i][0],60,114,12,'#5a5d64')+ask(v?'离底边':'离左边',HM[i][v?4:3],v?q>1.95:q>.7)}
 else if(N>=58.6&&N<69.4){const nl=Math.min(4,Math.max(0,Math.ceil((N-58.7)/.4)));if(N<60.4)o=(nl>3?pg(P,'#dfe4f5',B,2):P.slice(1,nl).map((p,i)=>ln(P[i],p,B,2)).join(''))+P.slice(0,nl).map((p,i)=>dot(p,'ABCD'[i])).join('')+tx(nl>3?'画好了':'一个角点一下',60,150,14,'#17191d');else if(N<67){const i=Math.min(3,Math.floor((N-60.4)/1.65)),q=N-60.4-i*1.65,j=(i+1)%4;o=pg(P,'#dfe4f5',B,2)+ln(P[i],P[j],R,5)+P.map((p,m)=>dot(p,'ABCD'[m],m==i||m==j?R:B)).join('')+ask('ABCD'[i]+' 到 '+'ABCD'[j],GN[i],q>.8)}else{const v=N>=68.2,h=hs[0];o=pg(P,B,'#17191d')+(N>69?hole(h,'#fff','#17191d'):'')+(v?ln([X(h[0]),Y(0)],[X(h[0]),Y(h[1])],'#ffcf1f'):ln([X(0),Y(h[1])],[X(h[0]),Y(h[1])],'#ffcf1f'))+ask(v?'离底边':'离左边',HM[3][v?4:3],v?N>68.8:N>67.7)}}
-else{dark=true;const kk=.98,Q=[[0,0],[95.6,0],[95.6,47.6],[0,47.6]].map(p=>[12+p[0]*kk,118-p[1]*kk]),F=p=>[12+p[0]*kk,118-p[1]*kk];o=pg(Q,'none','#5b8cff',1.5)+pg(sh.map(F),'none','#fff',1.6)+hs.map(h=>{const c=F(h);return h[3]?`<rect x="${c[0]-h[2]/2}" y="${c[1]-h[3]/2}" width="${h[2]}" height="${h[3]}" fill="none" stroke="#fff"/>`:`<circle cx="${c[0]}" cy="${c[1]}" r="2.3" fill="none" stroke="#fff"/>`}).join('')+((b2?N<69.9:N<13.8)?[].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="none" stroke="#ff5a7a" stroke-width="2"/>`).join('')+tx('看大图',60,158,14,'#fff'):tx('照着画',60,158,14,'#fff'))}}
+else{dark=true;const kk=.98,Q=[[0,0],[95.6,0],[95.6,47.6],[0,47.6]].map(p=>[12+p[0]*kk,118-p[1]*kk]),F=p=>[12+p[0]*kk,118-p[1]*kk];o=pg(Q,'none','#5b8cff',1.5)+(lt2?'':pg(sh.map(F),'none','#fff',1.6))+(lt2&&b2?[sh[1],sh[2]].map(p=>cx(F(p))).join(''):'')+hs.map(h=>{const c=F(h);return lt2?(h[3]?[[-1,-1],[1,-1],[1,1],[-1,1]].map(d=>cx([c[0]+d[0]*h[2]/2,c[1]+d[1]*h[3]/2])).join(''):cx(c)):h[3]?`<rect x="${c[0]-h[2]/2}" y="${c[1]-h[3]/2}" width="${h[2]}" height="${h[3]}" fill="none" stroke="#fff"/>`:`<circle cx="${c[0]}" cy="${c[1]}" r="2.3" fill="none" stroke="#fff"/>`}).join('')+((b2?N<69.9:N<13.8)?Q.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="none" stroke="#ff5a7a" stroke-width="2"/>`).join('')+tx('对准四个角',60,158,14,'#fff'):tx(lt2?'只投角点':'照着切',60,158,14,'#fff'))}}
 $('phn').firstChild.innerHTML=`<rect x="1" y="1" width="118" height="214" rx="16" fill="#111418"/><rect x="5" y="5" width="110" height="206" rx="12" fill="${dark?'#000':'#f4f2ee'}"/>`+tx('异形空间测量仪',60,26,10,dark?'#9aa3b2':'#5a5d64')+o};
 const updV=()=>{extw=1-sg(.6,2.6);pose([0,0,0,0,42,0,0,0]);tip.rotation.x=0;bC.visible=bW.visible=false;bagP.visible=true;
 for(const id in Ph)Ph[id].forEach(g=>{g.position.set(g.userData.s||0,0,0);g.children.forEach(m=>{m.material.transparent=false;m.material.opacity=1;m.material.emissive.setHex(0)})});
@@ -384,17 +696,17 @@ F.a.rotation.x=mv3(F.a,[[0,[0,42,-18,0]],[5.7,[0,46,-34,0],.8],[6.6,[34,2,34,PI/
 F.t.rotation.x=mv3(F.t,[[0,[0,0,0,0]],[9.2,[0,8,0,0],.8],[10.1,[68,-12,-22,PI/2],2,18],[16.5,[-85,10.5,-25,PI/2],1.9,30]])[3];
 F.h.rotation.x=-PI/2*sg(12.7,14);mv3(F.b,[[0,[0,0,0]],[14.7,[-108,22,0],2,12]]);
 const u=sg(3.2,5);bagP.position.set(-F.b.position.x*1+u*-4,-7.3*u-F.b.position.y+Math.sin(u*PI)*6,u*44-F.b.position.z);
-$('phn').hidden=true;const s=TL.v.s,i=idx();$('cap').innerHTML=s[i][1]+'<small>'+s[i][2]+'</small>';[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();$('warn').hidden=true;if(!free)aim(VC[i])};
+$('phn').hidden=true;const s=TL.v.s,i=idx();$('cap').innerHTML=tr(s[i][1])+'<small>'+tr(s[i][2])+'</small>';[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();$('warn').hidden=true;if(!free)aim(VC[i])};
 const aim=m=>{cg.a=m[0];cg.e=m[1];cg.r=m[2];cg.p.set(...m[3])};
 const idx=()=>{const s=TL[mode].s;let i=0;while(i<s.length-1&&t>=s[i+1][0])i++;return i};
 const end=()=>TL[mode].end||TL[mode].k[TL[mode].k.length-1][0];
-const setPlay=v=>{playing=v;$('play').textContent=v?'暂停':'播放'};
+const setPlay=v=>{playing=v;$('play').textContent=tr(v?'暂停':'播放')};
 const reset=()=>{fallen=false;tipA=0;dirty=true};
 const setMode=m=>{mode=m;free=false;reset();$('mF').setAttribute('aria-pressed',m=='f');$('mC').setAttribute('aria-pressed',m=='c');$('mW').setAttribute('aria-pressed',m=='w');$('mP').setAttribute('aria-pressed',m=='p');$('mV').setAttribute('aria-pressed',m=='v');$('simn').hidden=m=='v'||m=='f';$('vann').hidden=m!='v';$('simc').hidden=m=='p';if(m!='f')$('phn').hidden=true;$('parc').hidden=m!='p';
-if(m=='p'){setPlay(false);aim([.75,.2,225,[0,50,-6]]);cap()}else{sel=null;mark();$('steps').innerHTML=TL[m].s.map((s,i)=>`<button data-i="${i}">${s[1]}</button>`).join('')}};
-const cap=()=>{const p=P.find(p=>p[0]==sel);$('cap').innerHTML=p?`${p[2]} × ${p[3]}<small>${p[4]}</small>`:'拆开的机器<small>点一个零件看名称和规格</small>';$('warn').hidden=true};
+if(m=='p'){setPlay(false);aim([.75,.2,225,[0,50,-6]]);cap()}else{sel=null;mark();$('steps').innerHTML=TL[m].s.map((s,i)=>`<button data-i="${i}">${tr(s[1])}</button>`).join('')}};
+const cap=()=>{const p=P.find(p=>p[0]==sel);$('cap').innerHTML=p?`${tr(p[2])} × ${tr(p[3])}<small>${tr(p[4])}</small>`:tr('拆开的机器')+'<small>'+tr('点一个零件看名称和规格')+'</small>';$('warn').hidden=true};
 const mark=()=>document.querySelectorAll('button.p').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==sel));
-let last='';$('parts').innerHTML=P.map(p=>{const h=p[1]!=last?`<div class="g">${last=p[1]}</div>`:'';if(!Ph[p[0]])return h+`<div class="p" style="cursor:default"><b>${p[2]} × ${p[3]}</b><em>${p[5]}</em><i>${p[4]}${p[6]?'<br>搜：'+p[6]:''}</i></div>`;return h+`<button class="p" data-id="${p[0]}" aria-pressed="false"><b>${p[2]} × ${p[3]}</b><em>${p[5]}</em><i>${p[4]}${p[6]?'<br>搜：'+p[6]:''}</i></button>`}).join('');$('cnt').textContent=P.length;
+const list=()=>{let last='';$('parts').innerHTML=P.map(p=>{const h=p[1]!=last?`<div class="g">${tr(last=p[1])}</div>`:'',q=p[6]&&(lang=='zh'||!/[\u4e00-\u9fff]/.test(p[6]))?`<br>${tr('搜：')}${p[6]}`:'',b=`<b>${tr(p[2])} × ${tr(p[3])}</b><em>${tr(p[5])}</em><i>${tr(p[4])}${q}</i>`;return h+(Ph[p[0]]?`<button class="p" data-id="${p[0]}" aria-pressed="false">${b}</button>`:`<div class="p" style="cursor:default">${b}</div>`)}).join('')};list();$('cnt').textContent=P.length;
 $('parts').onclick=e=>{const b=e.target.closest('button.p');if(!b)return;if(mode!='p')setMode('p');sel=sel==b.dataset.id?null:b.dataset.id;mark();cap();dirty=true;if(sel)$('stage').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})};
 $('mF').onclick=()=>{t=0;setMode('f');setPlay(!RM)};$('mC').onclick=()=>{t=0;setMode('c');setPlay(!RM)};$('mW').onclick=()=>{t=0;setMode('w');setPlay(!RM)};$('mP').onclick=()=>setMode('p');$('mV').onclick=()=>{t=0;setMode('v');setPlay(!RM)};
 $('play').onclick=()=>{if(fallen){reset();t=10}else if(t>=end())t=0;free=false;setPlay(!playing);dirty=true};
@@ -417,8 +729,13 @@ const k=RM?1:1-Math.exp(-dt*3);let df=Math.abs(cg.a-cv.a)+Math.abs(cg.e-cv.e)+Ma
 if(dirty||df>.01){if(dirty)upd();cv.a+=(cg.a-cv.a)*k;cv.e+=(cg.e-cv.e)*k;cv.r+=(cg.r-cv.r)*k;cv.p.lerp(cg.p,k);
 const r=cv.r*zoom*Math.max(1,Math.min(1.25,1.25/cam.aspect));cam.position.set(cv.p.x+r*Math.sin(cv.a)*Math.cos(cv.e),cv.p.y+r*Math.sin(cv.e),cv.p.z+r*Math.cos(cv.a)*Math.cos(cv.e));cam.lookAt(cv.p);ren.render(sc,cam);dirty=false}
 requestAnimationFrame(loop)};
-window.__sim={go:(m,q,o={})=>{setMode(m);t=q;setPlay(false);if('bag'in o)bag=o.bag;dirty=true;upd();Object.assign(cv,{a:cg.a,e:cg.e,r:cg.r});cv.p.copy(cg.p);dirty=true}};
-const boot=d=>{t=d&&d.t||0;setMode(d&&d.mode||'f');if(d&&d.wt){wt=d.wt;$('bd').value=wt}setPlay(!RM);requestAnimationFrame(loop)};
+// 中英文切换：静态文字按节点记住原文
+const TX=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[\u4e00-\u9fff]/.test(n.data)&&!n.parentElement.closest('script,style,#cap,#steps,#parts,#phn,#warn,#play,#lang,#n1,#n2,#n3,#n4')?1:2});while(w.nextNode())TX.push([w.currentNode,w.currentNode.data])}
+const AT=[...document.querySelectorAll('[aria-label]')].filter(e=>/[\u4e00-\u9fff]/.test(e.getAttribute('aria-label'))).map(e=>[e,e.getAttribute('aria-label')]);
+const setLang=l=>{lang=l;try{localStorage.lang=l}catch{}document.documentElement.lang=l=='en'?'en':'zh-Hans';TX.forEach(([n,z])=>{const k=z.trim();n.data=l=='en'&&k in EN?z.replace(k,()=>EN[k]):z});AT.forEach(([e,z])=>e.setAttribute('aria-label',tr(z)));SN.forEach(f=>f());$('lang').textContent=l=='en'?'中文':'English';$('lang').lang=l=='en'?'zh-Hans':'en';list();mark();if(mode!='p')$('steps').innerHTML=TL[mode].s.map((s,i)=>`<button data-i="${i}">${tr(s[1])}</button>`).join('');else cap();$('play').textContent=tr(playing?'暂停':'播放');dirty=true};
+$('lang').onclick=()=>{setLang(lang=='en'?'zh':'en');if(/^#(en|zh)$/.test(location.hash))try{history.replaceState(null,'','#'+lang)}catch{}};addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h=='en'||h=='zh')&&h!=lang)setLang(h)});
+window.__sim={lang:l=>setLang(l),go:(m,q,o={})=>{setMode(m);t=q;setPlay(false);if('bag'in o)bag=o.bag;dirty=true;upd();Object.assign(cv,{a:cg.a,e:cg.e,r:cg.r});cv.p.copy(cg.p);dirty=true}};
+const boot=d=>{t=d&&d.t||0;setMode(d&&d.mode||'f');if(d&&d.wt){wt=d.wt;$('bd').value=wt}setPlay(!RM);setLang(lang);requestAnimationFrame(loop)};
 window.claude?.hot?.snapshot?.(()=>({t,mode,wt}));boot(window.claude?.hot?.data);
 }
 </script>
