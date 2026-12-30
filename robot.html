@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>灰板举板机模拟</title>
-<meta name="claude:search" content="3D simulation of a drywall system in a basement: a laser scanner finds outlets, lights and odd gaps, it points the same spots on the new sheet for a worker with a hand router, and an electric lifter picks a 4x8 sheet with four suction cups, carries it, raises it and presses it to the ceiling or wall. Includes an exploded parts view, a parts list with search words, and tipping figures. In Chinese. Also called 上灰板机器人, 举板机, drywall lift robot.">
+<meta name="claude:search" content="3D simulation of a drywall system in a basement: a worker measures the wall, box centres and an odd gap with a tape while a phone tool lays out the sheets, a projector shows the cutting lines on the new sheet, he cuts it with a hand router, and an electric lifter picks a 4x8 sheet with four suction cups, carries it, raises it and presses it to the ceiling or wall. Includes an exploded parts view, a parts list with search words, and tipping figures. In Chinese. Also called 上灰板机器人, 举板机, drywall lift robot.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#16181c);--ink:light-dark(#17191d,#f0eeea);--mut:light-dark(#5a5d64,#a9acb3);--pan:light-dark(#ffffff,#22252b);--line:light-dark(#d6d2ca,#3a3e46);--blue:light-dark(#1b49c9,#86a5ff);--fill:#1b49c9;--red:light-dark(#c23312,#ff8a66);--scene:light-dark(#cfd6dd,#2a2f37)}
@@ -29,6 +29,7 @@ button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:
 #cap small{display:block;font-weight:500;font-size:14px;margin-top:2px}
 #zoom{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:12px;display:grid;gap:6px}
 #zoom button{width:44px;padding:0;font-size:22px;line-height:1}
+#phn{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;width:clamp(98px,14vw,170px);pointer-events:none}#phn svg{display:block;width:100%;filter:drop-shadow(0 4px 10px #0006)}
 #warn{position:absolute;left:16px;right:16px;bottom:14px;background:#b52c0c;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700}
 input[type=range]{width:100%;height:44px;accent-color:var(--fill);margin:0}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;margin:14px 0}
@@ -51,10 +52,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--fill);margin:0}
 </head>
 <body>
 <header class="band" id="top"><div class="in">
-<h1>灰板举板机：地下室模拟</h1>
-<div class="row"><button id="mF" aria-pressed="true">量孔、开孔、上板</button><button id="mC" aria-pressed="false">上天花</button><button id="mW" aria-pressed="false">上墙</button><button id="mV" aria-pressed="false">拆三件装车</button><button id="mP" aria-pressed="false">看全部零件</button></div>
+<h1>地下室灰板施工模拟</h1>
+<div class="row"><button id="mF" aria-pressed="true">全流程：量、切、上板</button><button id="mC" aria-pressed="false">上天花</button><button id="mW" aria-pressed="false">上墙</button><button id="mV" aria-pressed="false">拆三件装车</button><button id="mP" aria-pressed="false">看全部零件</button></div>
 </div></header>
-<div id="stage"><div id="cap">正在载入 3D 模型…</div><div id="zoom"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="缩小">−</button></div><div id="warn" role="status" hidden></div></div>
+<div id="stage"><div id="cap">正在载入 3D 模型…</div><div id="zoom"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="缩小">−</button></div><div id="phn" aria-hidden="true" hidden><svg viewBox="0 0 120 216"></svg></div><div id="warn" role="status" hidden></div></div>
 <section class="band" style="padding-top:12px"><div class="in">
 <div id="simc">
 <div class="row" style="flex-wrap:nowrap"><button id="play" style="flex:none;width:88px">播放</button><input type="range" id="time" min="0" max="1000" value="0" aria-label="进度"></div>
@@ -82,17 +83,19 @@ input[type=range]{width:100%;height:44px;accent-color:var(--fill);margin:0}
 <div><h3>沙包：必须有</h3><p>没有沙包，抬起 75 磅的板就翻。有沙包、不出支腿，压过 1 厘米高的电线，每秒 0.8 米也没翻。</p></div>
 <div><h3>升降推杆：够</h3><p>最大受力约 200 磅，额定 330 磅。</p></div>
 <div><h3>立柱：钢管够强，怕松动</h3><p>应力约 16 兆帕，很低。滑块间隙 0.3 毫米时，板的远边垂下约 5 毫米；间隙 1 毫米就垂 10 毫米。顶到龙骨后会压平。</p></div>
-<div><h3>孔位：留缝决定好不好套</h3><p>云台误差 0.02°、用模板开孔，一块板三个孔：每边留 1.5 毫米，约四成的板一次套上，其余要修一下；每边留 3 毫米，约 98% 一次套上，但有的缝会超过 1/8 寸，要用灰泥补。只有一个孔的板，微调一下都能套上。</p></div>
+<div><h3>孔位：每边大 1/4 寸</h3><p>孔的中心用卷尺量，手机自动把孔开大，每边多 1/4 寸，好套进去。单联面板左右只能盖住约 1/8 寸，所以板要对正，缝大的地方用灰泥补。</p></div>
 <div><h3 class="bad">吸盘：还不知道</h3><p>真空要保持 20 千帕以上，四个吸盘约有 3 到 4 倍余量，坏一路还能吸住。灰板漏多少气算不出来，只能实测。</p></div>
 <div><h3>停泵：要有备用电池</h3><p>只靠 5 升储气罐，漏气每分钟 5 升时，约 25 秒真空就降到危险线。</p></div>
 </div></div></section>
 <section class="band"><div class="in">
-<h2>两台设备，加一把手持铣刀</h2>
+<h2>一张板从量到装</h2>
 <div class="find">
-<div><h3>激光头：在墙上记孔</h3><p>先对准这块板位置的三个角，再对准每个盒子的边。插座、开关、灯、烟感、暖气口都一样，斜边就多点几个角。</p></div>
-<div><h3>激光头：指到新板上</h3><p>新板靠墙立好，激光对准新板的三个角，就知道板在哪里，再把每个孔的位置和边框打在板上。</p></div>
-<div><h3>师傅：手持铣刀开孔</h3><p>按光点放好开孔模板，沿模板走一圈。铁盒是凸出来的，所以一定先开孔，后上板。</p></div>
-<div><h3>举板机：吸住就上墙</h3><p>墙板先打低处两颗，再打高处两颗；天花先打六颗。按住腰上遥控器的“松开”两秒，机器先降一点，确认板没下沉再退开，师傅接着打完其余的。</p></div>
+<div><h3>量：师傅报数，手机记</h3><p>先画轮廓，标上 A、B、C、D。手机念“A 到 B”，师傅量完报尺寸，不用停下来打字。几条边合不拢，手机会说差多少。</p></div>
+<div><h3>孔：只报中心</h3><p>开关、插座、灯、烟感、暖气口，都只量两个数：离左边、离底边到中心。也可以用塑料盖子沾粉，直接印在板背面。</p></div>
+<div><h3>画线：投影，或者卷尺</h3><p>有投影仪，就把线投到板上，用铅笔描。没有，就按“看大图”，照着每个角离左边、离底边的尺寸点出来，连线。</p></div>
+<div><h3>切：先开孔，后上板</h3><p>铁盒是凸出来的，一定先开孔。手持铣刀沿线走，斜边用刀划或铣刀切。</p></div>
+<div><h3>举：举板机吸住就上墙</h3><p>墙板先打低处两颗，再打高处两颗；天花先打六颗。按住“松开”两秒，机器先降一点，确认板没下沉再退开。</p></div>
+<div><h3>剩下的空隙，装完再量</h3><p>前一张板装好以后，再量旁边剩下的斜边空隙，这样装歪一点点也算进去了。</p></div>
 </div></div></section>
 <section class="band"><div class="in">
 <h2>举板机拆成三件，一个人能搬</h2>
@@ -111,7 +114,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--fill);margin:0}
 </div></div></section>
 <section class="band"><div class="in">
 <h2>全部零件</h2>
-<p>共 <span id="cnt"></span> 项，激光头只是第一稿。数量和规格是初步的，泵的流量要等吸盘试验后再定，钢管壁厚要请工程师核算。</p>
+<p>共 <span id="cnt"></span> 项。数量和规格是初步的，泵的流量要等吸盘试验后再定，钢管壁厚要请工程师核算。</p>
 <div id="parts"></div>
 <p class="note" style="margin-top:24px">所有结果都按理想尺寸和估计重量算，不包括焊缝强度、螺栓松动和灰板纸面起皮。机器自重按 120 磅（其中吸盘头 25 磅）估算，做出来后要称重再算一遍。</p>
 </div></section>
@@ -157,12 +160,13 @@ const P=[
 ['pend','电气','有线手柄','1','上、下、翻、停、松开，按住才动，备用','淘宝','行车手柄 24V 点动'],
 ['rem','电气','腰带无线遥控器','1','三个键：松开（按住 2 秒）、微调上、微调下，松手就停；要有加拿大 ISED（IC）认证','淘宝','工业无线遥控器 24V 点动 3键'],
 ['chg','电气','充电器','1','29.2V 磷酸铁锂专用，有 cUL、cETL 或 CSA 标志，放在机器外面充','加拿大认证','29.2V LiFePO4 charger cUL'],
-['x1','激光头','激光测距模块','1','误差 1mm 左右，光点可见，2 类激光','淘宝','工业激光测距模块 1mm 2类'],
-['x2','激光头','双轴电动云台','1','带编码器，角度误差 0.02° 以内，离墙和离板都在 7 尺左右','淘宝','高精度 双轴电动转台 编码器'],
-['x3','激光头','小相机和小电脑','1 套','在手机上放大瞄准、点确认','淘宝','USB 工业相机 树莓派'],
-['x4','激光头','三脚架','1','要稳，用的时候不能碰','淘宝','测量三脚架 5/8 螺纹'],
+['x1','量和画线','手机，开测量仪网页','1','师傅自己的 iPhone，用 Safari 打开 jlhomeservice.online/measure','已经有',''],
+['x2','量和画线','卷尺','1','25 尺，带 1/16 寸刻度','工地自备',''],
+['x3','量和画线','投影仪','1','真实分辨率 1080P，支持 iPhone 屏幕镜像，离板 10 尺左右能投 8 尺宽。没有也能做，改用卷尺点','先借来试','便携投影仪 物理分辨率 1080P AirPlay'],
+['x4','量和画线','三脚架和 HDMI 转接头','1 套','投影时不能动；无线断了就插线','淘宝','投影仪三脚架 Lightning 转 HDMI'],
+['x5','量和画线','塑料盖子和粉','几个','单联、双联、圆盒各一个，印孔位用，可选','自己做',''],
 ['y1','开孔','手持修边机','1','有认证的，1/8 寸灰板铣刀，深度调到比板厚多一点','加拿大买','drywall cut-out tool'],
-['y2','开孔','开孔模板','1 套','单联、双联、圆孔、暖气口各一块，背面防滑','淘宝','亚克力 开孔模板 定制'],
+['y2','开孔','开孔模板','1 套','可选，做得多才需要；单联、双联、圆孔各一块','淘宝','亚克力 开孔模板 定制'],
 ['y3','开孔','垫木和靠架','1 套','让板立稳、离开后面的板，铣刀才不会伤到后面','工地自做',''],
 ['y4','开孔','吸尘器','1','HEPA，接在修边机上','加拿大买','HEPA dust extractor']];
 const Ph={},M=c=>new T.MeshStandardMaterial({color:c,roughness:.65,metalness:.08});
@@ -253,20 +257,32 @@ const fx=new T.Group();sc.add(fx);
 const mk=(pts,hs)=>{const s=new T.Shape(pts.map(p=>new T.Vector2(...p))),g=new T.Group(),pl=[];g.plugs=pl;for(const h of hs){const p=new T.Path();const[x,y,w,q]=h;let m;if(q){p.moveTo(x-w/2,y-q/2);p.lineTo(x-w/2,y+q/2);p.lineTo(x+w/2,y+q/2);p.lineTo(x+w/2,y-q/2);p.closePath();m=new T.Mesh(new T.BoxGeometry(w,q,.58),dry);m.position.set(x,y,0)}else{p.absarc(x,y,w,0,PI*2,true);m=cyl(w,.58,x,y,0,dry,'z')}s.holes.push(p);m.castShadow=false;pl.push(m);g.add(m)}
 const e=new T.ExtrudeGeometry(s,{depth:.6,bevelEnabled:false,curveSegments:20});e.translate(0,0,-.3);const m=new T.Mesh(e,dry);m.castShadow=m.receiveShadow=true;g.add(m,new T.LineSegments(new T.EdgesGeometry(e,30),new T.LineBasicMaterial({color:0x77746c})));g.matrixAutoUpdate=false;return g};
 const QA=[[-47.8,-23.8],[47.8,-23.8],[47.8,23.8],[-47.8,23.8]],QB=[[-16.8,-23.8],[26.5,-23.8],[12.8,23.8],[-16.8,23.8]],QR=[[26.6,-23.8],[78.8,-23.8],[78.8,23.8],[12.9,23.8]];
-const HA=[[-34,12,10,6],[0,17,2.2],[40,-19,2.2,3.8]],HB=[[-9,-19,2.2,3.8]];
+const HA=[[-34,12,10.5,6.5],[0,17,2.3],[40,-19,2.7,4.3]],HB=[[-9,-19,2.7,4.3]];
 const fA=mk(QA,HA),fB=mk(QB,HB),fR=mk(QR,[]);fx.add(fA,fB,fR);
 const sA=[],sB=[];for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){const x=Math.max(-47,Math.min(47,i*16)),d=cyl(.55,.3,x,j*11.4,.42,M(0x40454d),'z');fA.add(d);sA.push(d)}
 for(const x of[-16,-1,11.5])for(let j=-2;j<=2;j++){const d=cyl(.55,.3,x,j*11.4,.42,M(0x40454d),'z');fB.add(d);sB.push(d)}
 const bx=M(0x2f6fd0);fx.add(box(95.6,47.6,.6,48,71.4,.3,dry),box(10,6,4,110,83.4,-2,gr),cyl(2,3,144,88.4,-1.5,bx,'z'),box(2.2,3.8,2.4,184,52.4,-1,bx),box(2.2,3.8,2.4,200,52.4,-1,bx),cyl(2,4,72,99,60,lampM),cyl(2,4,168,99,60,lampM),cyl(2.6,2,120,98,60,M(0xf5f5f5)));
-{const c=box(3.5,51,5,231.6,71.4,1.2,wood);c.rotation.z=.283;fx.add(c)}
+{const c=box(3.5,66,5,233.9,63.5,1.2,wood);c.rotation.z=.283;fx.add(c)}
 const lab=(tx,x,y,z,sz=1)=>{const c=document.createElement('canvas');c.width=256;c.height=72;const g=c.getContext('2d');g.fillStyle='#b51f45';g.fillRect(0,0,256,72);g.fillStyle='#fff';g.font='700 46px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,128,38);const o=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));o.scale.set(21*sz,5.9*sz,1);o.position.set(x,y,z);o.renderOrder=5;fx.add(o);return o};
 const hot=new T.MeshBasicMaterial({color:0xe0244f}),line=(pts,m)=>{const g=new T.Group();pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],a=new T.Vector3(...p),b=new T.Vector3(...q),d=b.clone().sub(a),o=new T.Mesh(new T.CylinderGeometry(.35,.35,d.length(),6),m);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(o)});fx.add(g);return g};
 const rc4=(x,y,w,h,z=1)=>[[x-w,y-h,z],[x+w,y-h,z],[x+w,y+h,z],[x-w,y+h,z]],rcC=(x,z)=>[[x-4,96,z-4],[x+4,96,z-4],[x+4,96,z+4],[x-4,96,z+4]];
 const TG=[['暖气口',110,83.4,rc4(110,83.4,6,4),-8],['壁灯',144,88.4,rc4(144,88.4,3.5,3.5),-8],['开关',184,52.4,rc4(184,52.4,2.6,3.6),-9],['插座',200,52.4,rc4(200,52.4,2.6,3.6),9],['斜边空隙',212,74,[[192.4,47.8,1],[235.4,47.8,1],[221.6,95,1],[192.4,95,1]],0],['筒灯',168,96,rcC(168,60),8,60],['烟感',120,96,rcC(120,60),8,60],['筒灯',72,96,rcC(72,60),8,60]].map(a=>({p:new T.Vector3(a[1],a[2],a[5]||1),m:line(a[3],hot),l:lab(a[0],a[1],a[2]+a[4],a[5]||3,1.25)}));
 const N1=lab('1 号板',144,71,3,1.3),N2=lab('2 号板',211,71,3,1.1),oA=line(rc4(144,71.4,47.6,23.6),hot);
-const scan=new T.Group(),head=new T.Group();fx.add(scan);scan.position.set(150,0,166);scan.add(head);head.position.y=52;for(let i=0;i<3;i++){const a=i*PI*2/3+.5,g=cyl(.8,54,Math.sin(a)*9,25,Math.cos(a)*9,dk);g.rotation.set(-Math.cos(a)*.36,0,Math.sin(a)*.36);scan.add(g)}
-head.add(box(8,9,7,0,3,0,org),cyl(2,2,0,4,-4,rub,'z'),cyl(1,2,0,.5,-4,teal,'z'));const beam=new T.Mesh(new T.CylinderGeometry(.3,.3,1,6),new T.MeshBasicMaterial({color:0xff2a55}));fx.add(beam);
-const rack=new T.Group(),gan=new T.Group(),rt=new T.Group();fx.add(rack);rack.visible=false;const hr=new T.Group();fx.add(hr);hr.add(cyl(2,8,7.5,0,0,org,'x'),cyl(2.4,.8,3.2,0,0,dk,'x'),cyl(.35,3.4,1.2,0,0,gr,'x'));const hl=(b,p)=>{const o=line(p.map(q=>[q[0],q[1],.6]),hot);b.add(o);return o};const oh=[[fA,-34,12,5,3],[fA,0,17,2.2,2.2],[fA,40,-19,1.4,2.2]].map(([b,x,y,w,h])=>hl(b,rc4(x,y,w,h))),ohB=[hl(fB,rc4(-9,-19,1.4,2.2)),hl(fB,[[26.5,-23.8],[12.8,23.8]])];rack.add(box(2,2,152,11.5,54,78,blue),box(2,54,2,8,27,3,blue),box(2,54,2,8,27,153,blue),box(5,2,2,10,54,3,blue),box(5,2,2,10,54,153,blue),gan);gan.add(box(2,52,3,12.5,27,0,gr),rt);rt.add(box(5,7,6,14.5,0,0,org),cyl(.35,5,10.5,0,0,dk,'x'),cyl(1.4,14,15,9,0,rub));
+const scan=new T.Group(),head=new T.Group();fx.add(scan);scan.position.set(126,0,90);scan.add(head);head.position.y=48;for(let i=0;i<3;i++){const a=i*PI*2/3+.5,g=cyl(.8,54,Math.sin(a)*9,25,Math.cos(a)*9,dk);g.rotation.set(-Math.cos(a)*.36,0,Math.sin(a)*.36);scan.add(g)}
+head.add(box(7,5,10,0,2,0,M(0xf2f2f2)),cyl(1.7,1.2,-3.8,2,2.4,dk,'x'),box(7.2,1,10.2,0,-.8,0,dk));
+const pyr=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:.11,side:T.DoubleSide,depthWrite:false}));fx.add(pyr);
+const lit=(z0,z1)=>{const a=[122,50,(z0+z1)/2+2.4],q=[[8.7,.2,z0],[8.7,.2,z1],[8.7,47.8,z1],[8.7,47.8,z0]],v=[];q.forEach((p,i)=>v.push(...a,...p,...q[(i+1)%4]));pyr.geometry.setAttribute('position',new T.Float32BufferAttribute(v,3));pyr.geometry.computeBoundingSphere()};
+const cool=new T.MeshBasicMaterial({color:0x2f7bff}),fr4=[[fA,0],[fB,31]].map(([b,x])=>{const o=line(rc4(x,0,47.8,23.8,.6),cool);b.add(o);return o});
+// tape, number tag, corner letters
+const tapeM=new T.Mesh(new T.BoxGeometry(1,1.1,.25),new T.MeshBasicMaterial({color:0xffcf1f}));fx.add(tapeM);
+const spr=(w,h,sx,sy)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=new T.CanvasTexture(c),o=new T.Sprite(new T.SpriteMaterial({map:x,depthTest:false}));o.scale.set(sx,sy,1);o.renderOrder=6;fx.add(o);let was='';o.put=(t,bg,fg,rd)=>{if(was==t)return;was=t;const g=c.getContext('2d');g.clearRect(0,0,w,h);g.fillStyle=bg;g.beginPath();rd?g.arc(w/2,h/2,h/2,0,7):g.rect(0,0,w,h);g.fill();g.fillStyle=fg;g.font=`700 ${h*.62}px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h*.54);x.needsUpdate=true};return o};
+const tag=spr(300,84,27,7.6),GP=[[192.4,47.8],[235.4,47.8],[221.6,95],[192.4,95]],GN=['43 1/2','49 3/4','29 3/4','47 3/4'],ltr=GP.map(([x,y],i)=>{const o=spr(80,80,7.5,7.5);o.put('ABCD'[i],'#1b49c9','#fff',1);o.position.set(x+(i==1||i==2?5:-5),y+(i>1?3:-3),4);return o});
+const chalk=box(140,.35,.2,166,47.6,.4,new T.MeshBasicMaterial({color:0x2f6bff}));chalk.castShadow=chalk.receiveShadow=false;fx.add(chalk);
+const HM=[['暖气口',110,83.4,'13 3/4','35 3/4'],['壁灯',144,88.4,'47 3/4','40 3/4'],['开关',184,52.4,'87 3/4','4 3/4'],['插座',200,52.4,'7 3/4','4 3/4']];
+// 拉卷尺：从 a 到 b，u 是拉出多少，n 是读数
+const pull=(a,b,u,n)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)*Math.max(.02,u);tapeM.visible=true;tapeM.scale.x=l;tapeM.rotation.z=Math.atan2(dy,dx);tapeM.position.set(a[0]+dx*u/2,a[1]+dy*u/2,2);tag.visible=u>.95;if(tag.visible){tag.put(n,'#ffcf1f','#17191d');tag.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+(Math.abs(dx)>Math.abs(dy)?6:0),6)}};
+const ph3=box(3.2,6.2,.5,0,-25,-2,M(0x111418));m3.arms[0].add(ph3);
+const rack=new T.Group(),gan=new T.Group(),rt=new T.Group();fx.add(rack);rack.visible=false;const hr=new T.Group();fx.add(hr);hr.add(cyl(2,8,7.5,0,0,org,'x'),cyl(2.4,.8,3.2,0,0,dk,'x'),cyl(.35,3.4,1.2,0,0,gr,'x'));const hl=(b,p)=>{const o=line(p.map(q=>[q[0],q[1],.6]),hot);b.add(o);return o};const oh=[[fA,-34,12,5.25,3.25],[fA,0,17,2.3,2.3],[fA,40,-19,1.35,2.15]].map(([b,x,y,w,h])=>hl(b,rc4(x,y,w,h))),ohB=[hl(fB,rc4(-9,-19,1.35,2.15)),hl(fB,[[26.5,-23.8],[12.8,23.8]])];rack.add(box(2,2,152,11.5,54,78,blue),box(2,54,2,8,27,3,blue),box(2,54,2,8,27,153,blue),box(5,2,2,10,54,3,blue),box(5,2,2,10,54,153,blue),gan);gan.add(box(2,52,3,12.5,27,0,gr),rt);rt.add(box(5,7,6,14.5,0,0,org),cyl(.35,5,10.5,0,0,dk,'x'),cyl(1.4,14,15,9,0,rub));
 // timeline: t,x,z,yaw,h,tilt,vac,stab
 const pre=[[0,80,90,90,42,0,0,0],[7,80,90,90,42,0,0,0],[10,34.3,90,90,42,0,0,0],[12,34.3,90,90,42,0,1,0],[13.5,34.3,90,90,46,0,1,0],[16.5,95,95,90,46,0,1,0],[20,144,105,0,46,0,1,0],[22,144,75,0,46,0,1,0],[23,144,75,0,46,0,1,1]];
 const TL={c:{k:[...pre,[27,144,75,0,75,0,1,1],[31,144,75,0,75,90,1,1],[33,144,61,0,75,90,1,1],[35,144,61,0,87.4,90,1,1],[40.4,144,61,0,87.4,90,1,1],[41,144,61,0,87.4,90,0,1],[41.8,144,61,0,86.6,90,0,1],[42.6,144,61,0,86.6,90,0,1],[44,144,61,0,75,90,0,1],[46,144,82,0,75,90,0,1],[49,144,82,0,60,0,0,1],[51,144,95,0,42,0,0,0],[55,80,90,90,42,0,0,0],[57,80,90,90,42,0,0,0]],scr:[35.4,37.8,46.4,56.5],one:[0,4,15,19,30,34],rel:41,
@@ -275,8 +291,8 @@ w:{k:[...pre,[28,144,75,0,89.4,0,1,1],[31,144,26.6,0,89.4,0,1,1],[35.4,144,26.6,
 s:[[0,'人工搬板下楼','只有楼梯这一段靠人，两个人抬'],[7,'开到板堆前','板长边着地，侧立靠墙'],[10,'吸住','四个吸盘一起抽气'],[12,'抬起、运过去','离地 4 寸，在房间里走'],[22,'摆出支腿、升高','做上面一排，不用翻板'],[28,'往前贴墙','开关孔对准电盒'],[31,'先打四颗螺丝','先低处两颗，再高处两颗'],[33.2,'按住“松开”两秒','遥控器夹在腰带上'],[36,'先降一点，停一下','看板有没有跟着下沉'],[37.6,'机器先走','去取下一张，师傅接着打']]}};
 TL.v={k:[[0,0,0,0,42,0,0,0],[21,0,0,0,42,0,0,0]],rel:0,s:[[0,'吸盘架收窄','拔插销，46 寸推成 28 寸'],[3,'拿走沙包','沙包可以留在工地，不用带'],[5.5,'取下吸盘头','约 25 磅'],[9,'取下立柱','约 45 磅，连着两根推杆'],[12.5,'折倒把手','底盘约 50 磅，折好约 22 寸高'],[14.5,'三件装车','底盘先进，立柱横放，吸盘头平放']]};
 TL.f={k:[[0,100,168,90,42,0,0,0],[19.8,100,168,90,42,0,0,0],[21.2,85,90,90,42,0,0,0],[22.5,34.3,90,90,42,0,0,0],[24,34.3,90,90,42,0,1,0],[25,34.3,90,90,46,0,1,0],[27.5,90,92,90,46,0,1,0],[30.5,144,92,0,46,0,1,0],[32,144,75,0,46,0,1,0],[32.8,144,75,0,46,0,1,1],[37,144,75,0,89.4,0,1,1],[39.5,144,26.6,0,89.4,0,1,1],[44.2,144,26.6,0,89.4,0,1,1],[44.8,144,26.6,0,89.4,0,0,1],[45.6,144,26.6,0,88.6,0,0,1],[46.2,144,26.6,0,88.6,0,0,1],[47.8,144,65,0,88.6,0,0,1],[51,144,95,0,42,0,0,0],[54.5,100,168,90,42,0,0,0],[64.6,100,168,90,42,0,0,0],[66.2,85,90,90,42,0,0,0],[68,34.3,90,90,42,0,0,0],[69.2,34.3,90,90,42,0,1,0],[70,34.3,90,90,46,0,1,0],[72.5,95,95,90,46,0,1,0],[76,209,100,0,46,0,1,0],[77.2,209,70,0,46,0,1,0],[77.8,209,70,0,46,0,1,1],[81.5,209,70,0,89.4,0,1,1],[83.5,209,26.6,0,89.4,0,1,1],[87.6,209,26.6,0,89.4,0,1,1],[88.2,209,26.6,0,89.4,0,0,1],[89,209,26.6,0,88.6,0,0,1],[90.6,209,65,0,88.6,0,0,1],[94,209,95,0,42,0,0,0],[98.5,209,95,0,42,0,0,0]],scr:[40,46],rel:47,
-s:[[0,'激光量孔','开关、插座、壁灯、暖气口、烟感、筒灯，还有斜边'],[9.5,'对准新板的三个角','激光就知道新板立在哪里'],[12.5,'激光指孔，师傅开孔','用手持铣刀，沿红框走'],[20.5,'举板机取板','吸盘避开开好的孔'],[25,'运到墙边、升高','孔的位置已经对好'],[37,'贴墙，先打四颗螺丝','先低处两颗，再高处两颗'],[41.9,'按住“松开”两秒','遥控器夹在腰带上'],[44.8,'先降一点，停一下','看板有没有跟着下沉'],[46.2,'机器先走','师傅接着打其余的'],[54.6,'开 2 号板','插座孔和斜边，也照激光走'],[64,'吸盘架收窄，再取板','46 寸收到 28 寸'],[70,'装 2 号板','斜边和插座孔都对上'],[85.3,'按住“松开”两秒',''],[88.2,'机器先走','师傅接着打完']]};
-const FC=[[.15,.12,300,[140,58,45]],[1.42,.2,190,[12,30,90]],[1.45,.2,165,[12,30,88]],[.8,.22,220,[40,38,85]],[.35,.18,300,[115,45,70]],[-.45,.08,215,[150,62,12]],[.3,.1,125,[176,52,18]],[-.5,.1,200,[145,60,15]],[.35,.15,270,[140,52,40]],[1.45,.2,165,[12,30,72]],[.8,.22,220,[40,38,85]],[-.4,.12,280,[185,55,35]],[.3,.1,125,[176,52,18]],[.05,.08,270,[150,62,10]]];
+end:114,s:[[0,'先量整面墙','画个轮廓，报尺寸，手机排好每张板'],[5,'1 号板：只报孔的中心','离左边多少，离底边多少'],[13,'把线投到新板上','没有投影仪，就看大图，用卷尺点'],[16.5,'描线，开孔','孔自动每边大 1/4 寸，先开孔后上板'],[24.5,'举板机取板','吸盘避开开好的孔'],[29,'运到墙边、升高','孔的位置已经对好'],[41,'贴墙，先打四颗螺丝','先低处两颗，再高处两颗'],[45.9,'按住“松开”两秒','遥控器夹在腰带上'],[48.8,'先降一点，停一下','看板有没有跟着下沉'],[50.2,'机器先走','师傅接着打其余的'],[58.6,'剩下一个斜边空隙','画出轮廓，标上 A、B、C、D'],[60.4,'一条一条报尺寸','手机念“A 到 B”，师傅量完就报'],[67,'插座也只报中心','离左边 7 3/4，离底边 4 3/4'],[69.4,'投到 2 号板，切开','插座孔和斜边一起画好'],[79.6,'吸盘架收窄，再取板','46 寸收到 28 寸'],[85.6,'装 2 号板','斜边和插座孔都对上'],[100.9,'按住“松开”两秒',''],[103.8,'机器先走','师傅接着打完']]};
+const FC=[[.12,.08,365,[108,42,20]],[.12,.06,245,[122,58,10]],[1.12,.24,250,[52,30,98]],[1.42,.2,190,[12,30,90]],[.8,.22,220,[40,38,85]],[.35,.18,300,[115,45,70]],[-.45,.08,215,[150,62,12]],[.3,.1,125,[176,52,18]],[-.5,.1,200,[145,60,15]],[.35,.15,270,[140,52,40]],[.1,.04,180,[194,62,8]],[.1,.04,180,[194,62,8]],[.1,.04,160,[194,58,8]],[1.3,.22,215,[14,28,74]],[.8,.22,220,[40,38,85]],[-.4,.12,280,[185,55,35]],[.3,.1,125,[176,52,18]],[.05,.08,270,[150,62,10]]];
 const VC=[[2.5,.2,165,[0,28,-5]],[.6,.25,210,[5,24,10]],[.5,.3,230,[15,24,5]],[.45,.3,250,[25,24,0]],[.5,.3,230,[15,20,5]],[.35,.42,215,[-80,34,4]]];
 const CAM=[[-.55,.2,330,[285,55,140]],[.62,.3,270,[70,45,90]],[.75,.22,220,[50,40,90]],[.35,.28,330,[105,40,90]],[.55,.14,290,[140,50,70]],[.75,.1,280,[140,55,60]],[.65,.05,260,[142,60,45]],[.5,.05,260,[142,58,40]],[.3,.1,125,[176,52,18]],[.7,.04,210,[140,66,40]],[.45,.22,330,[115,45,80]]];
 const CW=[0,1,2,3,4,7,7,8,9,10];
@@ -304,7 +320,7 @@ put(Math.max(12,Math.min(tl.rel,t)),on?tipA:0);b.visible=true;bm.multiplyMatrice
 put(t,tipA);bagP.visible=bag;
 for(const id in Ph)Ph[id].forEach(g=>{g.position.set(g.userData.s||0,0,0);g.children.forEach(m=>{m.material.transparent=false;m.material.opacity=1;m.material.emissive.setHex(0)})});
 sv(scr.map(d=>d[mode=='c'?0:1]),tl.one,tl.scr);
-m1.visible=m2.visible=sb.visible=t<7;m3.visible=t>tl.scr[0]-.4&&!fallen;
+m1.visible=m2.visible=sb.visible=t<7;m3.visible=t>tl.scr[0]-.4&&!fallen;ph3.visible=false;m3.arms[1].children[1].visible=true;m3.arms[0].rotation.x=0;
 if(t<7){const x=310-t*30;let a=20,c=96;for(let i=0;i<20;i++){const m=(a+c)/2;Math.hypot(m,foot(x+m)-foot(x))<86?a=m:c=m}const y0=foot(x),y1=foot(x+a);m1.position.set(x,y0,136);m2.position.set(x+a,y1,136);for(const m of[m1,m2]){m.rotation.y=-PI/2;m.arms.forEach(r=>r.rotation.x=0)}sb.position.set(x+a/2,(y0+y1)/2+48,147.5);sb.rotation.z=Math.atan2(y1-y0,a)}
 if(m3.visible){wk(tl.scr,mode=='c'?30:20);m3.rotation.y=0;m3.arms[1].rotation.x=mode=='c'?PI:m3.position.y?PI*.62:PI*.47;press(tl.scr)}
 const c=calc(s,on);if(!fallen&&on&&c.mar<1){fallen=true;setPlay(false)}
@@ -318,41 +334,59 @@ const wk=(q,z,c)=>{if(t>q[1]+3&&t<q[2]-.1){m3.position.set(84,0,75);return}const
 const sg=(a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
 const mv3=(g,ks)=>{let p=ks[0][1];for(let i=1;i<ks.length;i++){const u=sg(ks[i][0],ks[i][0]+ks[i][2]),q=ks[i][1],l=Math.sin(u*PI)*(ks[i][3]||0);p=p.map((v,j)=>v+(q[j]-v)*u);p[1]+=l}g.position.set(p[0],p[1],p[2]);return p};
 const cutA=[[12.8,-34,12,5,3],[15.2,0,17,2.2,2.2],[17.4,40,-19,1.1,1.9]],cutB=[[55.8,-9,-19,1.1,1.9]];
-const aimB=(x,y,z)=>{const o=new T.Vector3(150,55,162),d=new T.Vector3(x,y,z).sub(o);beam.visible=true;beam.position.copy(o).addScaledVector(d,.5);beam.scale.y=d.length();beam.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());head.rotation.set(Math.atan2(d.y,Math.hypot(d.x,d.z)),Math.atan2(-d.x,-d.z),0,'YXZ')};
-const updF=()=>{bC.visible=bW.visible=m1.visible=m2.visible=sb.visible=cei.visible=wal.visible=false;bagP.visible=true;$('warn').hidden=true;
+const clk=q=>q<16.2?12.2:q<58.55?q-4:q<69.4?54.55:q<70.8?55.2:q-15.6;
+const updF=()=>{const N=t;t=clk(N);try{bodyF(N)}finally{t=N}
+const s=TL.f.s,i=idx();$('cap').innerHTML=s[i][1]+(s[i][2]?'<small>'+s[i][2]+'</small>':'');[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();phone(N);if(!free)aim(FC[i])};
+const bodyF=N=>{bC.visible=bW.visible=m1.visible=m2.visible=sb.visible=cei.visible=wal.visible=false;bagP.visible=true;$('warn').hidden=true;
 extw=1-sg(64,65.8);tip.rotation.x=0;
 const held=(b,a,z)=>{pose(st(Math.max(a,Math.min(z,t))));mach.updateMatrixWorld(true);b.matrix.multiplyMatrices(F.a.matrixWorld,off);b.matrixWorldNeedsUpdate=true};
-held(fA,24,44.8);held(fB,69.2,88.2);fA.visible=t>9.3;fB.visible=t>55;fR.visible=t>55&&t<64.5;fR.matrix.copy(fB.matrix);
+held(fA,24,44.8);held(fB,69.2,88.2);fA.visible=t>9.3;fB.visible=t>54.9;fR.visible=t>54.9&&t<64.5;fR.matrix.copy(fB.matrix);
 pose(st(t));for(const id in Ph)Ph[id].forEach(g=>{g.position.set(g.userData.s||0,0,0);g.children.forEach(m=>{m.material.transparent=false;m.material.opacity=1;m.material.emissive.setHex(0)})});
-// scan
-const n=Math.floor((t-.6)/1.08);TG.forEach((g,i)=>{g.m.visible=t<12.5&&i<=n;g.l.visible=t<9.6&&i<=n;if(i==4)g.m.visible=i<=n&&t<83});
-scan.visible=true;const on=t>.3&&t<9.4;beam.visible=on;{const i=Math.max(0,Math.min(7,n)),u=ease(Math.max(0,Math.min(1,((t-.6)/1.08-i)/.4))),A=TG[Math.max(0,i-1)].p,B=TG[i].p,p=A.clone().lerp(B,u),_=0;if(on)aimB(p.x,p.y,p.z)}
-oA.visible=t>9.2&&t<39;N1.visible=N2.visible=false;
+// measuring
+const u1=(a,d)=>Math.max(0,Math.min(1,(N-a)/d));tapeM.visible=tag.visible=false;const who=(x,y,z)=>{m3.visible=true;m3.position.set(x,y,z)};
+TG.forEach((g,i)=>{g.l.visible=false;g.m.visible=i<3?N>5&&N<13&&(N-5)/2.6>i:i==3?N>67&&N<69.4:i==4?N>58.6&&N<98.6:false});
+oA.visible=N>3&&N<43;N1.visible=N>3&&N<5;N2.visible=N>3&&N<5;chalk.visible=N<98.6;
+ltr.forEach((o,i)=>o.visible=N>58.7+i*.4&&N<69.4);
+const pj=N>12.6&&N<24.4||N>69&&N<79.4,B2=N>50;scan.visible=pj;scan.position.z=B2?59:90;const lt=N>13.8&&N<24||N>69.9&&N<78.4;pyr.visible=lt;if(lt)lit(B2?11.2:42.2,B2?106.8:137.8);
 // cut
 let gx=-60,gy=20;const run=(cs,pl)=>cs.forEach(([a,x,y,w,h],i)=>{pl[i].visible=t<a+2;if(t>=a&&t<a+2.2){const u=(t-a-.6)/1.4,v=Math.max(0,Math.min(1,u))*PI*2,k=sg(a,a+.6),p=i?cs[i-1]:[0,-60,20,0,0];gx=p[1]+p[3]*(i?1:0)+(x+w*Math.cos(v)-p[1]-p[3]*(i?1:0))*k;gy=p[2]+(y+h*Math.sin(v)-p[2])*k}});
 run(cutA,fA.plugs);run(cutB,fB.plugs);
 if(t>=19.6&&t<20.6){const k=sg(19.6,20.6);gx=41.1-101.1*k;gy=-19+39*k}
 if(t>=58&&t<60){const k=sg(58,60);gx=-7.9+34.4*k;gy=-19-4.8*k}else if(t>=60&&t<62.5){const k=sg(60,62.5);gx=26.5-13.7*k;gy=-23.8+47.6*k}else if(t>=62.5&&t<64){const k=sg(62.5,64);gx=12.8-72.8*k;gy=23.8-3.8*k}
-gan.position.z=90-gx;rt.position.y=24+gy;rack.visible=false;const cA=t>12.4&&t<19.7,cB=t>55.6&&t<62.6;hr.visible=cA||cB;hr.position.set(8.4,24+gy,90-gx);
-oh.forEach((o,i)=>o.visible=t>12.2&&t<20.5);ohB.forEach(o=>o.visible=t>55.4&&t<64);
-if(cA||cB){const k=cA?cutA:cutB;let c=k[0];for(const q of k)if(t>=q[0])c=q;aimB(8.6,24+c[2],90-c[1]);if(cB&&t>58)aimB(8.6,24+gy,90-gx)}
-if(t>9.5&&t<12.4||t>54.7&&t<55.6){const u=t<13?Math.min(2,Math.floor((t-9.5)/.97)):0,p=[[137.8,.4],[42.2,.4],[137.8,47.8]][u];aimB(8.6,p[1],p[0])}
-const qA=[39.8,41.8,47.9,56],qB=[83.7,85.2,90.7,98];sv(sA,[5,25,4,34],qA);sv(sB,[0,10,4,14],qB);
-const wa=t>39.4&&t<55,wb=t>83.5;m3.visible=wa||wb;if(wa)wk(qA,20,0);else {const h=t<88.2||t>90.6;m3.position.set(h?182:165,h&&t>84.45?16:0,h?20:60);}m3.rotation.y=0;m3.arms[1].rotation.x=m3.position.y?PI*.62:PI*.47;m3.arms[0].rotation.x=0;press(wa?qA:qB);if(hr.visible){m3.visible=true;m3.position.set(34,0,90-gx-15);m3.rotation.y=PI/2;m3.arms.forEach(a=>a.rotation.x=PI*.44)}
-const s=TL.f.s,i=idx();$('cap').innerHTML=s[i][1]+(s[i][2]?'<small>'+s[i][2]+'</small>':'');[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();if(!free)aim(FC[i])};
+gan.position.z=90-gx;rt.position.y=24+gy;rack.visible=false;const cA=t>12.4&&t<19.7,cB=N>71.2&&t<62.6;hr.visible=cA||cB;hr.position.set(8.4,24+gy,90-gx);
+oh.forEach(o=>o.visible=N>13.8&&N<24.4);ohB.forEach(o=>o.visible=N>69.9&&N<79.6);fr4[0].visible=N>13.8&&N<24.4;fr4[1].visible=N>69.9&&N<78;
+const qA=[39.8,41.8,47.9,54.4],qB=[83.7,85.2,90.7,98];sv(sA,[5,25,4,34],qA);sv(sB,[0,10,4,14],qB);
+const wa=t>39.4&&t<55,wb=t>83.5;m3.visible=wa||wb;if(wa)wk(qA,20,0);else {const h=t<88.2||t>90.6;m3.position.set(h?182:165,h&&t>84.45?16:0,h?20:60);}m3.rotation.y=0;m3.arms[1].rotation.x=m3.position.y?PI*.62:PI*.47;m3.arms[0].rotation.x=0;m3.arms[1].children[1].visible=true;press(wa?qA:qB);if(hr.visible){m3.visible=true;m3.position.set(34,0,90-gx-15);m3.rotation.y=PI/2;m3.arms.forEach(a=>a.rotation.x=PI*.44)}
+const ms=N<13||N>=58.55&&N<69.4;m3.arms[1].children[1].visible=!ms;ph3.visible=ms||pj;if(ms){m3.rotation.y=0;m3.arms[0].rotation.x=PI*.36;let hi=.47;
+if(N<1.7){const u=ease(u1(.1,1.4));pull([0,30],[240,30],u,'20 尺');who(6+226*u,0,24);hi=.42}else if(N<3.2){pull([88,.5],[88,95],ease(u1(1.8,1)),'7 尺 11 寸');who(74,0,22);hi=.8}else if(N<5){who(60,0,40)}
+else if(N<13){const i=Math.min(2,Math.floor((N-5)/2.6)),q=N-5-i*2.6,h=HM[i],up=h[2]>70;if(q<1.35)pull([96.2,h[2]],[h[1],h[2]],ease(Math.min(1,q/.7)),h[3]);else pull([h[1],47.6],[h[1],h[2]],ease(Math.min(1,(q-1.35)/.6)),h[4]);who(h[1]+(i==2?-16:17),up?16:0,20);hi=up?.62:.42}
+else if(N<60.4)who(172,0,34);else if(N<67){const i=Math.min(3,Math.floor((N-60.4)/1.65)),q=N-60.4-i*1.65,a=GP[i],b=GP[(i+1)%4];pull(a,b,ease(Math.min(1,q/.8)),GN[i]);who([246,246,246,214][i],i==2?16:0,20);hi=[.42,.5,.7,.5][i]}
+else{const h=HM[3];N<68.2?pull([192.4,h[2]],[h[1],h[2]],ease(u1(67.1,.6)),h[3]):pull([h[1],47.6],[h[1],h[2]],ease(u1(68.3,.5)),h[4]);who(219,0,20);hi=.42}
+m3.arms[1].rotation.x=PI*hi;rb.material.emissive.setHex(0)}else if(N<16.2||N>=69.4&&N<=71.2){m3.visible=true;m3.position.set(38,0,B2?122:30);m3.rotation.y=PI/2;m3.arms.forEach(a=>a.rotation.x=PI*.36)}
+};
+// 手机画面：跟测量仪同一个流程
+const phone=N=>{const on=N<24.4||N>=58.6&&N<79.4;$('phn').hidden=!on;if(!on)return;const B='#1b49c9',R='#c0263f',tx=(t,x,y,z,c,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${a}" fill="${c}">${t}</text>`,pg=(p,f,c,w=1.4)=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`,ln=(a,b,c,w=3)=>`<path d="M${a.join(' ')}L${b.join(' ')}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;let o='',dark=false;
+const dot=(q,t,c=B)=>`<circle cx="${q[0]}" cy="${q[1]}" r="6.5" fill="${c}"/>`+tx(t,q[0],q[1]+3,8.5,'#fff');
+const ask=(q,n,say)=>tx(q,60,132,17,'#17191d')+(say?tx(n,60,160,22,B):tx('在听…',60,158,12,'#5a5d64'));
+if(N<5){const k=.41,X=x=>11+x*k,Y=y=>92-y*k,W=[[0,0],[240,0],[240,32],[221.6,95],[0,95]].map(p=>[X(p[0]),Y(p[1])]);if(N<3){o=pg(W,'#dfe4f5',B,2)+(N<1.7?ln(W[0],W[1],R,4):ln(W[4],W[0],R,4))+W.map((p,i)=>dot(p,'ABCDE'[i])).join('')+(N<1.7?ask('A 到 B','20 尺',N>1.4):ask('E 到 A','95 寸',N>2.7))}else{const q=(x0,y0,x1,y1,c)=>pg([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(p=>[X(p[0]),Y(p[1])]),c,'#fff',1);o=q(0,47.5,96,95,B)+q(96,47.5,192,95,B)+pg([[192,47.5],[235.5,47.5],[221.6,95],[192,95]].map(p=>[X(p[0]),Y(p[1])]),'#5d7fe0','#fff',1)+q(0,0,48,47.5,'#5d7fe0')+q(48,0,144,47.5,B)+pg([[144,0],[240,0],[240,32],[235.5,47.5],[144,47.5]].map(p=>[X(p[0]),Y(p[1])]),'#5d7fe0','#fff',1)+tx('1',X(144),Y(67),13,'#fff')+tx('2',X(210),Y(67),13,'#fff')+tx('排好了',60,130,17,'#17191d')+tx('最少 5 张',60,152,13,B)+tx('建议买 6 张',60,169,13,B)}}
+else{const b2=N>50,k=b2?1.36:.98,X=x=>b2?30+x*k:13+x*k,Y=y=>b2?112-y*k:92-y*k,sh=b2?[[0,0],[43.3,0],[29.6,47.6],[0,47.6]]:[[0,0],[95.6,0],[95.6,47.6],[0,47.6]],hs=b2?[[7.8,4.8,2.7,4.3]]:[[13.8,35.8,10.5,6.5],[47.8,40.8,4.6,0],[87.8,4.8,2.7,4.3]],P=sh.map(p=>[X(p[0]),Y(p[1])]),hole=(h,f,c)=>h[3]?pg([[-1,-1],[1,-1],[1,1],[-1,1]].map(d=>[X(h[0]+d[0]*h[2]/2),Y(h[1]+d[1]*h[3]/2)]),f,c,1.2):`<circle cx="${X(h[0])}" cy="${Y(h[1])}" r="${h[2]/2*k}" fill="${f}" stroke="${c}" stroke-width="1.2"/>`;
+if(N<13){const i=Math.min(2,Math.floor((N-5)/2.6)),q=N-5-i*2.6,h=hs[i],v=q>=1.35;o=pg(P,B,'#17191d')+hs.slice(0,i+(q>2.1?1:0)).map(h=>hole(h,'#fff','#17191d')).join('')+(v?ln([X(h[0]),Y(0)],[X(h[0]),Y(h[1])],'#ffcf1f'):ln([X(0),Y(h[1])],[X(h[0]),Y(h[1])],'#ffcf1f'))+tx(HM[i][0],60,114,12,'#5a5d64')+ask(v?'离底边':'离左边',HM[i][v?4:3],v?q>1.95:q>.7)}
+else if(N>=58.6&&N<69.4){const nl=Math.min(4,Math.max(0,Math.ceil((N-58.7)/.4)));if(N<60.4)o=(nl>3?pg(P,'#dfe4f5',B,2):P.slice(1,nl).map((p,i)=>ln(P[i],p,B,2)).join(''))+P.slice(0,nl).map((p,i)=>dot(p,'ABCD'[i])).join('')+tx(nl>3?'画好了':'一个角点一下',60,150,14,'#17191d');else if(N<67){const i=Math.min(3,Math.floor((N-60.4)/1.65)),q=N-60.4-i*1.65,j=(i+1)%4;o=pg(P,'#dfe4f5',B,2)+ln(P[i],P[j],R,5)+P.map((p,m)=>dot(p,'ABCD'[m],m==i||m==j?R:B)).join('')+ask('ABCD'[i]+' 到 '+'ABCD'[j],GN[i],q>.8)}else{const v=N>=68.2,h=hs[0];o=pg(P,B,'#17191d')+(N>69?hole(h,'#fff','#17191d'):'')+(v?ln([X(h[0]),Y(0)],[X(h[0]),Y(h[1])],'#ffcf1f'):ln([X(0),Y(h[1])],[X(h[0]),Y(h[1])],'#ffcf1f'))+ask(v?'离底边':'离左边',HM[3][v?4:3],v?N>68.8:N>67.7)}}
+else{dark=true;const kk=.98,Q=[[0,0],[95.6,0],[95.6,47.6],[0,47.6]].map(p=>[12+p[0]*kk,118-p[1]*kk]),F=p=>[12+p[0]*kk,118-p[1]*kk];o=pg(Q,'none','#5b8cff',1.5)+pg(sh.map(F),'none','#fff',1.6)+hs.map(h=>{const c=F(h);return h[3]?`<rect x="${c[0]-h[2]/2}" y="${c[1]-h[3]/2}" width="${h[2]}" height="${h[3]}" fill="none" stroke="#fff"/>`:`<circle cx="${c[0]}" cy="${c[1]}" r="2.3" fill="none" stroke="#fff"/>`}).join('')+((b2?N<69.9:N<13.8)?Q.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="none" stroke="#ff5a7a" stroke-width="2"/>`).join('')+tx('对准四个角',60,158,14,'#fff'):tx('投到板上',60,158,14,'#fff'))}}
+$('phn').firstChild.innerHTML=`<rect x="1" y="1" width="118" height="214" rx="16" fill="#111418"/><rect x="5" y="5" width="110" height="206" rx="12" fill="${dark?'#000':'#f4f2ee'}"/>`+tx('异形空间测量仪',60,26,10,dark?'#9aa3b2':'#5a5d64')+o};
 const updV=()=>{extw=1-sg(.6,2.6);pose([0,0,0,0,42,0,0,0]);tip.rotation.x=0;bC.visible=bW.visible=false;bagP.visible=true;
 for(const id in Ph)Ph[id].forEach(g=>{g.position.set(g.userData.s||0,0,0);g.children.forEach(m=>{m.material.transparent=false;m.material.opacity=1;m.material.emissive.setHex(0)})});
 F.a.rotation.x=mv3(F.a,[[0,[0,42,-18,0]],[5.7,[0,46,-34,0],.8],[6.6,[34,2,34,PI/2],2,14],[18.2,[-61,24,21,PI/2],2,16]])[3];
 F.t.rotation.x=mv3(F.t,[[0,[0,0,0,0]],[9.2,[0,8,0,0],.8],[10.1,[68,-12,-22,PI/2],2,18],[16.5,[-85,10.5,-25,PI/2],1.9,30]])[3];
 F.h.rotation.x=-PI/2*sg(12.7,14);mv3(F.b,[[0,[0,0,0]],[14.7,[-108,22,0],2,12]]);
 const u=sg(3.2,5);bagP.position.set(-F.b.position.x*1+u*-4,-7.3*u-F.b.position.y+Math.sin(u*PI)*6,u*44-F.b.position.z);
-const s=TL.v.s,i=idx();$('cap').innerHTML=s[i][1]+'<small>'+s[i][2]+'</small>';[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();$('warn').hidden=true;if(!free)aim(VC[i])};
+$('phn').hidden=true;const s=TL.v.s,i=idx();$('cap').innerHTML=s[i][1]+'<small>'+s[i][2]+'</small>';[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('time').value=1000*t/end();$('warn').hidden=true;if(!free)aim(VC[i])};
 const aim=m=>{cg.a=m[0];cg.e=m[1];cg.r=m[2];cg.p.set(...m[3])};
 const idx=()=>{const s=TL[mode].s;let i=0;while(i<s.length-1&&t>=s[i+1][0])i++;return i};
-const end=()=>TL[mode].k[TL[mode].k.length-1][0];
+const end=()=>TL[mode].end||TL[mode].k[TL[mode].k.length-1][0];
 const setPlay=v=>{playing=v;$('play').textContent=v?'暂停':'播放'};
 const reset=()=>{fallen=false;tipA=0;dirty=true};
-const setMode=m=>{mode=m;free=false;reset();$('mF').setAttribute('aria-pressed',m=='f');$('mC').setAttribute('aria-pressed',m=='c');$('mW').setAttribute('aria-pressed',m=='w');$('mP').setAttribute('aria-pressed',m=='p');$('mV').setAttribute('aria-pressed',m=='v');$('simn').hidden=m=='v'||m=='f';$('vann').hidden=m!='v';$('simc').hidden=m=='p';$('parc').hidden=m!='p';
+const setMode=m=>{mode=m;free=false;reset();$('mF').setAttribute('aria-pressed',m=='f');$('mC').setAttribute('aria-pressed',m=='c');$('mW').setAttribute('aria-pressed',m=='w');$('mP').setAttribute('aria-pressed',m=='p');$('mV').setAttribute('aria-pressed',m=='v');$('simn').hidden=m=='v'||m=='f';$('vann').hidden=m!='v';$('simc').hidden=m=='p';if(m!='f')$('phn').hidden=true;$('parc').hidden=m!='p';
 if(m=='p'){setPlay(false);aim([.75,.2,225,[0,50,-6]]);cap()}else{sel=null;mark();$('steps').innerHTML=TL[m].s.map((s,i)=>`<button data-i="${i}">${s[1]}</button>`).join('')}};
 const cap=()=>{const p=P.find(p=>p[0]==sel);$('cap').innerHTML=p?`${p[2]} × ${p[3]}<small>${p[4]}</small>`:'拆开的机器<small>点一个零件看名称和规格</small>';$('warn').hidden=true};
 const mark=()=>document.querySelectorAll('button.p').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==sel));
